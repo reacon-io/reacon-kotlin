@@ -400,7 +400,6 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/MailPostInboxByMessageIdReplyRequest
 src/main/kotlin/io/reacon/sdk/kotlin/models/MailPostInboxByMessageIdReplyResponse200.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/MailPostInboxByMessageIdRequest.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/MailPostInboxByMessageIdResponse200.kt
-src/main/kotlin/io/reacon/sdk/kotlin/models/MailPostInboxByMessageIdResponse200Message.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/MailPostMailboxesManualRequest.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/MailPostMailboxesManualRequestImap.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/MailPostMailboxesManualRequestSmtp.kt
