@@ -163,12 +163,12 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails/{email}/mentions
      * List sources mentioning an email
-     * Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @param email 
      * @param limit  (optional)
      * @param cursor  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
-     * @param xLrCursor Overrides the query cursor. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconCursor Overrides the query cursor. (optional)
      * @return EmailMentionsPage
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -178,8 +178,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listEmailMentions(email: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null, xLrLimit: kotlin.Int? = null, xLrCursor: kotlin.String? = null, requestOptions: RequestOptions = RequestOptions()) : EmailMentionsPage {
-        val localVarResponse = listEmailMentionsWithHttpInfo(email = email, limit = limit, cursor = cursor, xLrLimit = xLrLimit, xLrCursor = xLrCursor, requestOptions = requestOptions)
+    fun listEmailMentions(email: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null, xReaconLimit: kotlin.Int? = null, xReaconCursor: kotlin.String? = null, requestOptions: RequestOptions = RequestOptions()) : EmailMentionsPage {
+        val localVarResponse = listEmailMentionsWithHttpInfo(email = email, limit = limit, cursor = cursor, xReaconLimit = xReaconLimit, xReaconCursor = xReaconCursor, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailMentionsPage
@@ -197,8 +197,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun listEmailMentionsAsync(email: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null, xLrLimit: kotlin.Int? = null, xLrCursor: kotlin.String? = null, requestOptions: RequestOptions = RequestOptions()) : EmailMentionsPage {
-        val localVarResponse = listEmailMentionsAsyncWithHttpInfo(email = email, limit = limit, cursor = cursor, xLrLimit = xLrLimit, xLrCursor = xLrCursor, requestOptions = requestOptions)
+    suspend fun listEmailMentionsAsync(email: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null, xReaconLimit: kotlin.Int? = null, xReaconCursor: kotlin.String? = null, requestOptions: RequestOptions = RequestOptions()) : EmailMentionsPage {
+        val localVarResponse = listEmailMentionsAsyncWithHttpInfo(email = email, limit = limit, cursor = cursor, xReaconLimit = xReaconLimit, xReaconCursor = xReaconCursor, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailMentionsPage
@@ -218,20 +218,20 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails/{email}/mentions
      * List sources mentioning an email
-     * Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @param email 
      * @param limit  (optional)
      * @param cursor  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
-     * @param xLrCursor Overrides the query cursor. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconCursor Overrides the query cursor. (optional)
      * @return ApiResponse<EmailMentionsPage?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listEmailMentionsWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?, xLrLimit: kotlin.Int?, xLrCursor: kotlin.String?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailMentionsPage?> {
-        val localVariableConfig = listEmailMentionsRequestConfig(email = email, limit = limit, cursor = cursor, xLrLimit = xLrLimit, xLrCursor = xLrCursor)
+    fun listEmailMentionsWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?, xReaconLimit: kotlin.Int?, xReaconCursor: kotlin.String?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailMentionsPage?> {
+        val localVariableConfig = listEmailMentionsRequestConfig(email = email, limit = limit, cursor = cursor, xReaconLimit = xReaconLimit, xReaconCursor = xReaconCursor)
 
         return request<Unit, EmailMentionsPage>(
             localVariableConfig, requestOptions
@@ -239,8 +239,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun listEmailMentionsAsyncWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?, xLrLimit: kotlin.Int?, xLrCursor: kotlin.String?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailMentionsPage?> {
-        val localVariableConfig = listEmailMentionsRequestConfig(email = email, limit = limit, cursor = cursor, xLrLimit = xLrLimit, xLrCursor = xLrCursor)
+    suspend fun listEmailMentionsAsyncWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?, xReaconLimit: kotlin.Int?, xReaconCursor: kotlin.String?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailMentionsPage?> {
+        val localVariableConfig = listEmailMentionsRequestConfig(email = email, limit = limit, cursor = cursor, xReaconLimit = xReaconLimit, xReaconCursor = xReaconCursor)
 
         return requestAsync<Unit, EmailMentionsPage>(
             localVariableConfig, requestOptions
@@ -253,11 +253,11 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * @param email 
      * @param limit  (optional)
      * @param cursor  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
-     * @param xLrCursor Overrides the query cursor. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconCursor Overrides the query cursor. (optional)
      * @return RequestConfig
      */
-    fun listEmailMentionsRequestConfig(email: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?, xLrLimit: kotlin.Int?, xLrCursor: kotlin.String?) : RequestConfig<Unit> {
+    fun listEmailMentionsRequestConfig(email: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?, xReaconLimit: kotlin.Int?, xReaconCursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -270,8 +270,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
-        xLrLimit?.apply { localVariableHeaders["x-lr-limit"] = this.toString() }
-        xLrCursor?.apply { localVariableHeaders["x-lr-cursor"] = this.toString() }
+        xReaconLimit?.apply { localVariableHeaders["x-reacon-limit"] = this.toString() }
+        xReaconCursor?.apply { localVariableHeaders["x-reacon-cursor"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -303,15 +303,15 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails
      * List and reveal emails for a domain
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @param domain 
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
      * @param sourcesLimit  (optional)
      * @param onlyIfFree  (optional)
-     * @param xLrCursor Overrides the query cursor. (optional)
-     * @param xLrLimit Page size; capped by the query limit when both are provided. (optional)
+     * @param xReaconCursor Overrides the query cursor. (optional)
+     * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
      * @return EmailPage
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -321,8 +321,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listEmails(domain: kotlin.String, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, sourcesLimit: kotlin.Int? = null, onlyIfFree: OnlyIfFreeListEmails? = null, xLrCursor: kotlin.String? = null, xLrLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailPage {
-        val localVarResponse = listEmailsWithHttpInfo(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xLrCursor = xLrCursor, xLrLimit = xLrLimit, requestOptions = requestOptions)
+    fun listEmails(domain: kotlin.String, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, sourcesLimit: kotlin.Int? = null, onlyIfFree: OnlyIfFreeListEmails? = null, xReaconCursor: kotlin.String? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailPage {
+        val localVarResponse = listEmailsWithHttpInfo(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailPage
@@ -340,8 +340,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun listEmailsAsync(domain: kotlin.String, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, sourcesLimit: kotlin.Int? = null, onlyIfFree: OnlyIfFreeListEmails? = null, xLrCursor: kotlin.String? = null, xLrLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailPage {
-        val localVarResponse = listEmailsAsyncWithHttpInfo(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xLrCursor = xLrCursor, xLrLimit = xLrLimit, requestOptions = requestOptions)
+    suspend fun listEmailsAsync(domain: kotlin.String, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, sourcesLimit: kotlin.Int? = null, onlyIfFree: OnlyIfFreeListEmails? = null, xReaconCursor: kotlin.String? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailPage {
+        val localVarResponse = listEmailsAsyncWithHttpInfo(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailPage
@@ -361,23 +361,23 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails
      * List and reveal emails for a domain
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @param domain 
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
      * @param sourcesLimit  (optional)
      * @param onlyIfFree  (optional)
-     * @param xLrCursor Overrides the query cursor. (optional)
-     * @param xLrLimit Page size; capped by the query limit when both are provided. (optional)
+     * @param xReaconCursor Overrides the query cursor. (optional)
+     * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
      * @return ApiResponse<EmailPage?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listEmailsWithHttpInfo(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xLrCursor: kotlin.String?, xLrLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailPage?> {
-        val localVariableConfig = listEmailsRequestConfig(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xLrCursor = xLrCursor, xLrLimit = xLrLimit)
+    fun listEmailsWithHttpInfo(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailPage?> {
+        val localVariableConfig = listEmailsRequestConfig(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit)
 
         return request<Unit, EmailPage>(
             localVariableConfig, requestOptions
@@ -385,8 +385,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun listEmailsAsyncWithHttpInfo(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xLrCursor: kotlin.String?, xLrLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailPage?> {
-        val localVariableConfig = listEmailsRequestConfig(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xLrCursor = xLrCursor, xLrLimit = xLrLimit)
+    suspend fun listEmailsAsyncWithHttpInfo(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailPage?> {
+        val localVariableConfig = listEmailsRequestConfig(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit)
 
         return requestAsync<Unit, EmailPage>(
             localVariableConfig, requestOptions
@@ -402,11 +402,11 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * @param cursor  (optional)
      * @param sourcesLimit  (optional)
      * @param onlyIfFree  (optional)
-     * @param xLrCursor Overrides the query cursor. (optional)
-     * @param xLrLimit Page size; capped by the query limit when both are provided. (optional)
+     * @param xReaconCursor Overrides the query cursor. (optional)
+     * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
      * @return RequestConfig
      */
-    fun listEmailsRequestConfig(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xLrCursor: kotlin.String?, xLrLimit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listEmailsRequestConfig(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -429,8 +429,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
-        xLrCursor?.apply { localVariableHeaders["x-lr-cursor"] = this.toString() }
-        xLrLimit?.apply { localVariableHeaders["x-lr-limit"] = this.toString() }
+        xReaconCursor?.apply { localVariableHeaders["x-reacon-cursor"] = this.toString() }
+        xReaconLimit?.apply { localVariableHeaders["x-reacon-limit"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -448,7 +448,7 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * @param email 
      * @param limit  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
      * @return EmailRevealResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -458,8 +458,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun revealEmail(email: kotlin.String, limit: kotlin.Int? = null, xLrLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
-        val localVarResponse = revealEmailWithHttpInfo(email = email, limit = limit, xLrLimit = xLrLimit, requestOptions = requestOptions)
+    fun revealEmail(email: kotlin.String, limit: kotlin.Int? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
+        val localVarResponse = revealEmailWithHttpInfo(email = email, limit = limit, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailRevealResponse
@@ -477,8 +477,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun revealEmailAsync(email: kotlin.String, limit: kotlin.Int? = null, xLrLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
-        val localVarResponse = revealEmailAsyncWithHttpInfo(email = email, limit = limit, xLrLimit = xLrLimit, requestOptions = requestOptions)
+    suspend fun revealEmailAsync(email: kotlin.String, limit: kotlin.Int? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
+        val localVarResponse = revealEmailAsyncWithHttpInfo(email = email, limit = limit, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailRevealResponse
@@ -501,15 +501,15 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * @param email 
      * @param limit  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
      * @return ApiResponse<EmailRevealResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun revealEmailWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, xLrLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
-        val localVariableConfig = revealEmailRequestConfig(email = email, limit = limit, xLrLimit = xLrLimit)
+    fun revealEmailWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
+        val localVariableConfig = revealEmailRequestConfig(email = email, limit = limit, xReaconLimit = xReaconLimit)
 
         return request<Unit, EmailRevealResponse>(
             localVariableConfig, requestOptions
@@ -517,8 +517,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun revealEmailAsyncWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, xLrLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
-        val localVariableConfig = revealEmailRequestConfig(email = email, limit = limit, xLrLimit = xLrLimit)
+    suspend fun revealEmailAsyncWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
+        val localVariableConfig = revealEmailRequestConfig(email = email, limit = limit, xReaconLimit = xReaconLimit)
 
         return requestAsync<Unit, EmailRevealResponse>(
             localVariableConfig, requestOptions
@@ -530,10 +530,10 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      *
      * @param email 
      * @param limit  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
      * @return RequestConfig
      */
-    fun revealEmailRequestConfig(email: kotlin.String, limit: kotlin.Int?, xLrLimit: kotlin.Int?) : RequestConfig<Unit> {
+    fun revealEmailRequestConfig(email: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -543,7 +543,7 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
-        xLrLimit?.apply { localVariableHeaders["x-lr-limit"] = this.toString() }
+        xReaconLimit?.apply { localVariableHeaders["x-reacon-limit"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -561,7 +561,7 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * @param id 
      * @param limit  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
      * @return EmailRevealResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -571,8 +571,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun revealEmailById(id: kotlin.String, limit: kotlin.Int? = null, xLrLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
-        val localVarResponse = revealEmailByIdWithHttpInfo(id = id, limit = limit, xLrLimit = xLrLimit, requestOptions = requestOptions)
+    fun revealEmailById(id: kotlin.String, limit: kotlin.Int? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
+        val localVarResponse = revealEmailByIdWithHttpInfo(id = id, limit = limit, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailRevealResponse
@@ -590,8 +590,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun revealEmailByIdAsync(id: kotlin.String, limit: kotlin.Int? = null, xLrLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
-        val localVarResponse = revealEmailByIdAsyncWithHttpInfo(id = id, limit = limit, xLrLimit = xLrLimit, requestOptions = requestOptions)
+    suspend fun revealEmailByIdAsync(id: kotlin.String, limit: kotlin.Int? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
+        val localVarResponse = revealEmailByIdAsyncWithHttpInfo(id = id, limit = limit, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailRevealResponse
@@ -614,15 +614,15 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * @param id 
      * @param limit  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
      * @return ApiResponse<EmailRevealResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun revealEmailByIdWithHttpInfo(id: kotlin.String, limit: kotlin.Int?, xLrLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
-        val localVariableConfig = revealEmailByIdRequestConfig(id = id, limit = limit, xLrLimit = xLrLimit)
+    fun revealEmailByIdWithHttpInfo(id: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
+        val localVariableConfig = revealEmailByIdRequestConfig(id = id, limit = limit, xReaconLimit = xReaconLimit)
 
         return request<Unit, EmailRevealResponse>(
             localVariableConfig, requestOptions
@@ -630,8 +630,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun revealEmailByIdAsyncWithHttpInfo(id: kotlin.String, limit: kotlin.Int?, xLrLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
-        val localVariableConfig = revealEmailByIdRequestConfig(id = id, limit = limit, xLrLimit = xLrLimit)
+    suspend fun revealEmailByIdAsyncWithHttpInfo(id: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
+        val localVariableConfig = revealEmailByIdRequestConfig(id = id, limit = limit, xReaconLimit = xReaconLimit)
 
         return requestAsync<Unit, EmailRevealResponse>(
             localVariableConfig, requestOptions
@@ -643,10 +643,10 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      *
      * @param id 
      * @param limit  (optional)
-     * @param xLrLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
      * @return RequestConfig
      */
-    fun revealEmailByIdRequestConfig(id: kotlin.String, limit: kotlin.Int?, xLrLimit: kotlin.Int?) : RequestConfig<Unit> {
+    fun revealEmailByIdRequestConfig(id: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -656,7 +656,7 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
-        xLrLimit?.apply { localVariableHeaders["x-lr-limit"] = this.toString() }
+        xReaconLimit?.apply { localVariableHeaders["x-reacon-limit"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.GET,
