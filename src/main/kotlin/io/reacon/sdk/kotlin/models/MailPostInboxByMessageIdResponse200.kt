@@ -38,7 +38,7 @@ data class MailPostInboxByMessageIdResponse200 (
 
     @param:JsonProperty(value = "message", required = true)
     @get:JsonProperty("message")
-    val message: MailInboxMessageRecord?,
+    val message: MailInboxMessageRecord,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override var reaconFieldPresence: Set<String> = setOfNotNull("message"),
@@ -48,7 +48,7 @@ data class MailPostInboxByMessageIdResponse200 (
     override val reaconKnownFields: Set<String> get() = setOf("message")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("message")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (message == null) "message" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull()
 
 
 
