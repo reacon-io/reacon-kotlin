@@ -1715,9 +1715,9 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      }
 
     /**
-     * enum for parameter xLumenreachIntegration
+     * enum for parameter xReaconIntegration
      */
-     enum class XLumenreachIntegrationExecuteIntegrationCapability(val value: kotlin.String) {
+     enum class XReaconIntegrationExecuteIntegrationCapability(val value: kotlin.String) {
          @JsonProperty(value = "segment") SEGMENT("segment");
 
         /**
@@ -1736,11 +1736,11 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Runs email.find, email.verify or domain.search against existing revealed/cached data without charging credits. mode defaults to live; preview returns output null. email.find input uses firstName, lastName and domain; email.verify uses email; domain.search uses domain and limit (1–100), with optional company. idempotencyKey is required by HTTP validation in both modes. replay describes invocation recording and must not be treated as permission to automatically replay execution. Segment-signed requests must supply all five origin headers and use segment:SHA256(capability + \&quot;:\&quot; + eventId) as idempotencyKey.
      * @param capability 
      * @param executeIntegrationCapabilityRequest 
-     * @param xLumenreachIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param xLumenreachInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachEventId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachSignature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param xReaconInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconEventId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconSignature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @return IntegrationCapabilityResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -1750,8 +1750,8 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun executeIntegrationCapability(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xLumenreachIntegration: XLumenreachIntegrationExecuteIntegrationCapability? = null, xLumenreachInstallId: kotlin.String? = null, xLumenreachTimestamp: kotlin.String? = null, xLumenreachEventId: kotlin.String? = null, xLumenreachSignature: kotlin.String? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationCapabilityResponse {
-        val localVarResponse = executeIntegrationCapabilityWithHttpInfo(capability = capability, executeIntegrationCapabilityRequest = executeIntegrationCapabilityRequest, xLumenreachIntegration = xLumenreachIntegration, xLumenreachInstallId = xLumenreachInstallId, xLumenreachTimestamp = xLumenreachTimestamp, xLumenreachEventId = xLumenreachEventId, xLumenreachSignature = xLumenreachSignature, requestOptions = requestOptions)
+    fun executeIntegrationCapability(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xReaconIntegration: XReaconIntegrationExecuteIntegrationCapability? = null, xReaconInstallId: kotlin.String? = null, xReaconTimestamp: kotlin.String? = null, xReaconEventId: kotlin.String? = null, xReaconSignature: kotlin.String? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationCapabilityResponse {
+        val localVarResponse = executeIntegrationCapabilityWithHttpInfo(capability = capability, executeIntegrationCapabilityRequest = executeIntegrationCapabilityRequest, xReaconIntegration = xReaconIntegration, xReaconInstallId = xReaconInstallId, xReaconTimestamp = xReaconTimestamp, xReaconEventId = xReaconEventId, xReaconSignature = xReaconSignature, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationCapabilityResponse
@@ -1769,8 +1769,8 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun executeIntegrationCapabilityAsync(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xLumenreachIntegration: XLumenreachIntegrationExecuteIntegrationCapability? = null, xLumenreachInstallId: kotlin.String? = null, xLumenreachTimestamp: kotlin.String? = null, xLumenreachEventId: kotlin.String? = null, xLumenreachSignature: kotlin.String? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationCapabilityResponse {
-        val localVarResponse = executeIntegrationCapabilityAsyncWithHttpInfo(capability = capability, executeIntegrationCapabilityRequest = executeIntegrationCapabilityRequest, xLumenreachIntegration = xLumenreachIntegration, xLumenreachInstallId = xLumenreachInstallId, xLumenreachTimestamp = xLumenreachTimestamp, xLumenreachEventId = xLumenreachEventId, xLumenreachSignature = xLumenreachSignature, requestOptions = requestOptions)
+    suspend fun executeIntegrationCapabilityAsync(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xReaconIntegration: XReaconIntegrationExecuteIntegrationCapability? = null, xReaconInstallId: kotlin.String? = null, xReaconTimestamp: kotlin.String? = null, xReaconEventId: kotlin.String? = null, xReaconSignature: kotlin.String? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationCapabilityResponse {
+        val localVarResponse = executeIntegrationCapabilityAsyncWithHttpInfo(capability = capability, executeIntegrationCapabilityRequest = executeIntegrationCapabilityRequest, xReaconIntegration = xReaconIntegration, xReaconInstallId = xReaconInstallId, xReaconTimestamp = xReaconTimestamp, xReaconEventId = xReaconEventId, xReaconSignature = xReaconSignature, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationCapabilityResponse
@@ -1793,19 +1793,19 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Runs email.find, email.verify or domain.search against existing revealed/cached data without charging credits. mode defaults to live; preview returns output null. email.find input uses firstName, lastName and domain; email.verify uses email; domain.search uses domain and limit (1–100), with optional company. idempotencyKey is required by HTTP validation in both modes. replay describes invocation recording and must not be treated as permission to automatically replay execution. Segment-signed requests must supply all five origin headers and use segment:SHA256(capability + \&quot;:\&quot; + eventId) as idempotencyKey.
      * @param capability 
      * @param executeIntegrationCapabilityRequest 
-     * @param xLumenreachIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param xLumenreachInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachEventId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachSignature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param xReaconInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconEventId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconSignature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @return ApiResponse<IntegrationCapabilityResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun executeIntegrationCapabilityWithHttpInfo(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xLumenreachIntegration: XLumenreachIntegrationExecuteIntegrationCapability?, xLumenreachInstallId: kotlin.String?, xLumenreachTimestamp: kotlin.String?, xLumenreachEventId: kotlin.String?, xLumenreachSignature: kotlin.String?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationCapabilityResponse?> {
-        val localVariableConfig = executeIntegrationCapabilityRequestConfig(capability = capability, executeIntegrationCapabilityRequest = executeIntegrationCapabilityRequest, xLumenreachIntegration = xLumenreachIntegration, xLumenreachInstallId = xLumenreachInstallId, xLumenreachTimestamp = xLumenreachTimestamp, xLumenreachEventId = xLumenreachEventId, xLumenreachSignature = xLumenreachSignature)
+    fun executeIntegrationCapabilityWithHttpInfo(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xReaconIntegration: XReaconIntegrationExecuteIntegrationCapability?, xReaconInstallId: kotlin.String?, xReaconTimestamp: kotlin.String?, xReaconEventId: kotlin.String?, xReaconSignature: kotlin.String?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationCapabilityResponse?> {
+        val localVariableConfig = executeIntegrationCapabilityRequestConfig(capability = capability, executeIntegrationCapabilityRequest = executeIntegrationCapabilityRequest, xReaconIntegration = xReaconIntegration, xReaconInstallId = xReaconInstallId, xReaconTimestamp = xReaconTimestamp, xReaconEventId = xReaconEventId, xReaconSignature = xReaconSignature)
 
         return request<ExecuteIntegrationCapabilityRequest, IntegrationCapabilityResponse>(
             localVariableConfig, requestOptions
@@ -1813,8 +1813,8 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun executeIntegrationCapabilityAsyncWithHttpInfo(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xLumenreachIntegration: XLumenreachIntegrationExecuteIntegrationCapability?, xLumenreachInstallId: kotlin.String?, xLumenreachTimestamp: kotlin.String?, xLumenreachEventId: kotlin.String?, xLumenreachSignature: kotlin.String?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationCapabilityResponse?> {
-        val localVariableConfig = executeIntegrationCapabilityRequestConfig(capability = capability, executeIntegrationCapabilityRequest = executeIntegrationCapabilityRequest, xLumenreachIntegration = xLumenreachIntegration, xLumenreachInstallId = xLumenreachInstallId, xLumenreachTimestamp = xLumenreachTimestamp, xLumenreachEventId = xLumenreachEventId, xLumenreachSignature = xLumenreachSignature)
+    suspend fun executeIntegrationCapabilityAsyncWithHttpInfo(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xReaconIntegration: XReaconIntegrationExecuteIntegrationCapability?, xReaconInstallId: kotlin.String?, xReaconTimestamp: kotlin.String?, xReaconEventId: kotlin.String?, xReaconSignature: kotlin.String?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationCapabilityResponse?> {
+        val localVariableConfig = executeIntegrationCapabilityRequestConfig(capability = capability, executeIntegrationCapabilityRequest = executeIntegrationCapabilityRequest, xReaconIntegration = xReaconIntegration, xReaconInstallId = xReaconInstallId, xReaconTimestamp = xReaconTimestamp, xReaconEventId = xReaconEventId, xReaconSignature = xReaconSignature)
 
         return requestAsync<ExecuteIntegrationCapabilityRequest, IntegrationCapabilityResponse>(
             localVariableConfig, requestOptions
@@ -1826,24 +1826,24 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      *
      * @param capability 
      * @param executeIntegrationCapabilityRequest 
-     * @param xLumenreachIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param xLumenreachInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachEventId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachSignature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param xReaconInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconEventId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconSignature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @return RequestConfig
      */
-    fun executeIntegrationCapabilityRequestConfig(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xLumenreachIntegration: XLumenreachIntegrationExecuteIntegrationCapability?, xLumenreachInstallId: kotlin.String?, xLumenreachTimestamp: kotlin.String?, xLumenreachEventId: kotlin.String?, xLumenreachSignature: kotlin.String?) : RequestConfig<ExecuteIntegrationCapabilityRequest> {
+    fun executeIntegrationCapabilityRequestConfig(capability: CapabilityExecuteIntegrationCapability, executeIntegrationCapabilityRequest: ExecuteIntegrationCapabilityRequest, xReaconIntegration: XReaconIntegrationExecuteIntegrationCapability?, xReaconInstallId: kotlin.String?, xReaconTimestamp: kotlin.String?, xReaconEventId: kotlin.String?, xReaconSignature: kotlin.String?) : RequestConfig<ExecuteIntegrationCapabilityRequest> {
         val localVariableBody = executeIntegrationCapabilityRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
-        xLumenreachIntegration?.apply { localVariableHeaders["x-lumenreach-integration"] = this.toString() }
-        xLumenreachInstallId?.apply { localVariableHeaders["x-lumenreach-install-id"] = this.toString() }
-        xLumenreachTimestamp?.apply { localVariableHeaders["x-lumenreach-timestamp"] = this.toString() }
-        xLumenreachEventId?.apply { localVariableHeaders["x-lumenreach-event-id"] = this.toString() }
-        xLumenreachSignature?.apply { localVariableHeaders["x-lumenreach-signature"] = this.toString() }
+        xReaconIntegration?.apply { localVariableHeaders["x-reacon-integration"] = this.toString() }
+        xReaconInstallId?.apply { localVariableHeaders["x-reacon-install-id"] = this.toString() }
+        xReaconTimestamp?.apply { localVariableHeaders["x-reacon-timestamp"] = this.toString() }
+        xReaconEventId?.apply { localVariableHeaders["x-reacon-event-id"] = this.toString() }
+        xReaconSignature?.apply { localVariableHeaders["x-reacon-signature"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.POST,
