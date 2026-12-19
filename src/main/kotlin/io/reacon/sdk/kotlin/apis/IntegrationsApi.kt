@@ -2607,7 +2607,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Link an MCP identity
      * Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
      * @param teamId 
-     * @param linkMcpIdentityRequest  (optional)
+     * @param linkMcpIdentityRequest 
      * @return McpIdentityResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -2617,7 +2617,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun linkMcpIdentity(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest? = null, requestOptions: RequestOptions = RequestOptions()) : McpIdentityResponse {
+    fun linkMcpIdentity(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest, requestOptions: RequestOptions = RequestOptions()) : McpIdentityResponse {
         val localVarResponse = linkMcpIdentityWithHttpInfo(teamId = teamId, linkMcpIdentityRequest = linkMcpIdentityRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -2636,7 +2636,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun linkMcpIdentityAsync(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest? = null, requestOptions: RequestOptions = RequestOptions()) : McpIdentityResponse {
+    suspend fun linkMcpIdentityAsync(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest, requestOptions: RequestOptions = RequestOptions()) : McpIdentityResponse {
         val localVarResponse = linkMcpIdentityAsyncWithHttpInfo(teamId = teamId, linkMcpIdentityRequest = linkMcpIdentityRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -2659,14 +2659,14 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Link an MCP identity
      * Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
      * @param teamId 
-     * @param linkMcpIdentityRequest  (optional)
+     * @param linkMcpIdentityRequest 
      * @return ApiResponse<McpIdentityResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun linkMcpIdentityWithHttpInfo(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<McpIdentityResponse?> {
+    fun linkMcpIdentityWithHttpInfo(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<McpIdentityResponse?> {
         val localVariableConfig = linkMcpIdentityRequestConfig(teamId = teamId, linkMcpIdentityRequest = linkMcpIdentityRequest)
 
         return request<LinkMcpIdentityRequest, McpIdentityResponse>(
@@ -2675,7 +2675,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun linkMcpIdentityAsyncWithHttpInfo(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<McpIdentityResponse?> {
+    suspend fun linkMcpIdentityAsyncWithHttpInfo(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<McpIdentityResponse?> {
         val localVariableConfig = linkMcpIdentityRequestConfig(teamId = teamId, linkMcpIdentityRequest = linkMcpIdentityRequest)
 
         return requestAsync<LinkMcpIdentityRequest, McpIdentityResponse>(
@@ -2687,10 +2687,10 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * To obtain the request config of the operation linkMcpIdentity
      *
      * @param teamId 
-     * @param linkMcpIdentityRequest  (optional)
+     * @param linkMcpIdentityRequest 
      * @return RequestConfig
      */
-    fun linkMcpIdentityRequestConfig(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest?) : RequestConfig<LinkMcpIdentityRequest> {
+    fun linkMcpIdentityRequestConfig(teamId: java.util.UUID, linkMcpIdentityRequest: LinkMcpIdentityRequest) : RequestConfig<LinkMcpIdentityRequest> {
         val localVariableBody = linkMcpIdentityRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -3261,7 +3261,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Reads rows and validates the layout without executing the capability. Also updates workflow validation state. rowLimit defaults to 20 and is bounded to 1–50.
      * @param teamId 
      * @param workflowId 
-     * @param previewSheetWorkflowRequest  (optional)
+     * @param previewSheetWorkflowRequest 
      * @return SheetWorkflowPreview
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -3271,7 +3271,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun previewSheetWorkflow(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest? = null, requestOptions: RequestOptions = RequestOptions()) : SheetWorkflowPreview {
+    fun previewSheetWorkflow(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest, requestOptions: RequestOptions = RequestOptions()) : SheetWorkflowPreview {
         val localVarResponse = previewSheetWorkflowWithHttpInfo(teamId = teamId, workflowId = workflowId, previewSheetWorkflowRequest = previewSheetWorkflowRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -3290,7 +3290,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun previewSheetWorkflowAsync(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest? = null, requestOptions: RequestOptions = RequestOptions()) : SheetWorkflowPreview {
+    suspend fun previewSheetWorkflowAsync(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest, requestOptions: RequestOptions = RequestOptions()) : SheetWorkflowPreview {
         val localVarResponse = previewSheetWorkflowAsyncWithHttpInfo(teamId = teamId, workflowId = workflowId, previewSheetWorkflowRequest = previewSheetWorkflowRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -3314,14 +3314,14 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Reads rows and validates the layout without executing the capability. Also updates workflow validation state. rowLimit defaults to 20 and is bounded to 1–50.
      * @param teamId 
      * @param workflowId 
-     * @param previewSheetWorkflowRequest  (optional)
+     * @param previewSheetWorkflowRequest 
      * @return ApiResponse<SheetWorkflowPreview?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun previewSheetWorkflowWithHttpInfo(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<SheetWorkflowPreview?> {
+    fun previewSheetWorkflowWithHttpInfo(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<SheetWorkflowPreview?> {
         val localVariableConfig = previewSheetWorkflowRequestConfig(teamId = teamId, workflowId = workflowId, previewSheetWorkflowRequest = previewSheetWorkflowRequest)
 
         return request<PreviewSheetWorkflowRequest, SheetWorkflowPreview>(
@@ -3330,7 +3330,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun previewSheetWorkflowAsyncWithHttpInfo(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<SheetWorkflowPreview?> {
+    suspend fun previewSheetWorkflowAsyncWithHttpInfo(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<SheetWorkflowPreview?> {
         val localVariableConfig = previewSheetWorkflowRequestConfig(teamId = teamId, workflowId = workflowId, previewSheetWorkflowRequest = previewSheetWorkflowRequest)
 
         return requestAsync<PreviewSheetWorkflowRequest, SheetWorkflowPreview>(
@@ -3343,10 +3343,10 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      *
      * @param teamId 
      * @param workflowId 
-     * @param previewSheetWorkflowRequest  (optional)
+     * @param previewSheetWorkflowRequest 
      * @return RequestConfig
      */
-    fun previewSheetWorkflowRequestConfig(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest?) : RequestConfig<PreviewSheetWorkflowRequest> {
+    fun previewSheetWorkflowRequestConfig(teamId: kotlin.String, workflowId: kotlin.String, previewSheetWorkflowRequest: PreviewSheetWorkflowRequest) : RequestConfig<PreviewSheetWorkflowRequest> {
         val localVariableBody = previewSheetWorkflowRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -3369,7 +3369,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Queues selected leads for provider export and returns their count. Supply a stable requestId for request identification. A 202 response acknowledges queuing; poll getIntegrationJob for completion.
      * @param teamId 
      * @param connectionId 
-     * @param queueIntegrationLeadExportRequest  (optional)
+     * @param queueIntegrationLeadExportRequest 
      * @return IntegrationLeadExportResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -3379,7 +3379,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun queueIntegrationLeadExport(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationLeadExportResponse {
+    fun queueIntegrationLeadExport(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest, requestOptions: RequestOptions = RequestOptions()) : IntegrationLeadExportResponse {
         val localVarResponse = queueIntegrationLeadExportWithHttpInfo(teamId = teamId, connectionId = connectionId, queueIntegrationLeadExportRequest = queueIntegrationLeadExportRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -3398,7 +3398,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun queueIntegrationLeadExportAsync(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationLeadExportResponse {
+    suspend fun queueIntegrationLeadExportAsync(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest, requestOptions: RequestOptions = RequestOptions()) : IntegrationLeadExportResponse {
         val localVarResponse = queueIntegrationLeadExportAsyncWithHttpInfo(teamId = teamId, connectionId = connectionId, queueIntegrationLeadExportRequest = queueIntegrationLeadExportRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -3422,14 +3422,14 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Queues selected leads for provider export and returns their count. Supply a stable requestId for request identification. A 202 response acknowledges queuing; poll getIntegrationJob for completion.
      * @param teamId 
      * @param connectionId 
-     * @param queueIntegrationLeadExportRequest  (optional)
+     * @param queueIntegrationLeadExportRequest 
      * @return ApiResponse<IntegrationLeadExportResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun queueIntegrationLeadExportWithHttpInfo(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationLeadExportResponse?> {
+    fun queueIntegrationLeadExportWithHttpInfo(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationLeadExportResponse?> {
         val localVariableConfig = queueIntegrationLeadExportRequestConfig(teamId = teamId, connectionId = connectionId, queueIntegrationLeadExportRequest = queueIntegrationLeadExportRequest)
 
         return request<QueueIntegrationLeadExportRequest, IntegrationLeadExportResponse>(
@@ -3438,7 +3438,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun queueIntegrationLeadExportAsyncWithHttpInfo(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationLeadExportResponse?> {
+    suspend fun queueIntegrationLeadExportAsyncWithHttpInfo(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationLeadExportResponse?> {
         val localVariableConfig = queueIntegrationLeadExportRequestConfig(teamId = teamId, connectionId = connectionId, queueIntegrationLeadExportRequest = queueIntegrationLeadExportRequest)
 
         return requestAsync<QueueIntegrationLeadExportRequest, IntegrationLeadExportResponse>(
@@ -3451,10 +3451,10 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      *
      * @param teamId 
      * @param connectionId 
-     * @param queueIntegrationLeadExportRequest  (optional)
+     * @param queueIntegrationLeadExportRequest 
      * @return RequestConfig
      */
-    fun queueIntegrationLeadExportRequestConfig(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest?) : RequestConfig<QueueIntegrationLeadExportRequest> {
+    fun queueIntegrationLeadExportRequestConfig(teamId: kotlin.String, connectionId: kotlin.String, queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest) : RequestConfig<QueueIntegrationLeadExportRequest> {
         val localVariableBody = queueIntegrationLeadExportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -3477,7 +3477,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Queues a provider test notification and returns 202. Poll getIntegrationJob for completion. This can send a message to the configured destination.
      * @param teamId 
      * @param connectionId 
-     * @param queueNotificationTestRequest  (optional)
+     * @param queueNotificationTestRequest 
      * @return QueuedIntegrationJobResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -3487,7 +3487,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun queueNotificationTest(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest? = null, requestOptions: RequestOptions = RequestOptions()) : QueuedIntegrationJobResponse {
+    fun queueNotificationTest(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest, requestOptions: RequestOptions = RequestOptions()) : QueuedIntegrationJobResponse {
         val localVarResponse = queueNotificationTestWithHttpInfo(teamId = teamId, connectionId = connectionId, queueNotificationTestRequest = queueNotificationTestRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -3506,7 +3506,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun queueNotificationTestAsync(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest? = null, requestOptions: RequestOptions = RequestOptions()) : QueuedIntegrationJobResponse {
+    suspend fun queueNotificationTestAsync(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest, requestOptions: RequestOptions = RequestOptions()) : QueuedIntegrationJobResponse {
         val localVarResponse = queueNotificationTestAsyncWithHttpInfo(teamId = teamId, connectionId = connectionId, queueNotificationTestRequest = queueNotificationTestRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -3530,14 +3530,14 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Queues a provider test notification and returns 202. Poll getIntegrationJob for completion. This can send a message to the configured destination.
      * @param teamId 
      * @param connectionId 
-     * @param queueNotificationTestRequest  (optional)
+     * @param queueNotificationTestRequest 
      * @return ApiResponse<QueuedIntegrationJobResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun queueNotificationTestWithHttpInfo(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<QueuedIntegrationJobResponse?> {
+    fun queueNotificationTestWithHttpInfo(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<QueuedIntegrationJobResponse?> {
         val localVariableConfig = queueNotificationTestRequestConfig(teamId = teamId, connectionId = connectionId, queueNotificationTestRequest = queueNotificationTestRequest)
 
         return request<QueueNotificationTestRequest, QueuedIntegrationJobResponse>(
@@ -3546,7 +3546,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun queueNotificationTestAsyncWithHttpInfo(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<QueuedIntegrationJobResponse?> {
+    suspend fun queueNotificationTestAsyncWithHttpInfo(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<QueuedIntegrationJobResponse?> {
         val localVariableConfig = queueNotificationTestRequestConfig(teamId = teamId, connectionId = connectionId, queueNotificationTestRequest = queueNotificationTestRequest)
 
         return requestAsync<QueueNotificationTestRequest, QueuedIntegrationJobResponse>(
@@ -3559,10 +3559,10 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      *
      * @param teamId 
      * @param connectionId 
-     * @param queueNotificationTestRequest  (optional)
+     * @param queueNotificationTestRequest 
      * @return RequestConfig
      */
-    fun queueNotificationTestRequestConfig(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest?) : RequestConfig<QueueNotificationTestRequest> {
+    fun queueNotificationTestRequestConfig(teamId: kotlin.String, connectionId: kotlin.String, queueNotificationTestRequest: QueueNotificationTestRequest) : RequestConfig<QueueNotificationTestRequest> {
         val localVariableBody = queueNotificationTestRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -3801,7 +3801,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Queues writeback and returns 202, not completion. Supply a stable requestId to identify this workflow revision and request; omission creates a new request ID. Poll getIntegrationJob for completion.
      * @param teamId 
      * @param workflowId 
-     * @param runSheetWorkflowRequest  (optional)
+     * @param runSheetWorkflowRequest 
      * @return QueuedIntegrationJobResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -3811,7 +3811,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun runSheetWorkflow(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest? = null, requestOptions: RequestOptions = RequestOptions()) : QueuedIntegrationJobResponse {
+    fun runSheetWorkflow(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest, requestOptions: RequestOptions = RequestOptions()) : QueuedIntegrationJobResponse {
         val localVarResponse = runSheetWorkflowWithHttpInfo(teamId = teamId, workflowId = workflowId, runSheetWorkflowRequest = runSheetWorkflowRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -3830,7 +3830,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun runSheetWorkflowAsync(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest? = null, requestOptions: RequestOptions = RequestOptions()) : QueuedIntegrationJobResponse {
+    suspend fun runSheetWorkflowAsync(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest, requestOptions: RequestOptions = RequestOptions()) : QueuedIntegrationJobResponse {
         val localVarResponse = runSheetWorkflowAsyncWithHttpInfo(teamId = teamId, workflowId = workflowId, runSheetWorkflowRequest = runSheetWorkflowRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -3854,14 +3854,14 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Queues writeback and returns 202, not completion. Supply a stable requestId to identify this workflow revision and request; omission creates a new request ID. Poll getIntegrationJob for completion.
      * @param teamId 
      * @param workflowId 
-     * @param runSheetWorkflowRequest  (optional)
+     * @param runSheetWorkflowRequest 
      * @return ApiResponse<QueuedIntegrationJobResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun runSheetWorkflowWithHttpInfo(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<QueuedIntegrationJobResponse?> {
+    fun runSheetWorkflowWithHttpInfo(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<QueuedIntegrationJobResponse?> {
         val localVariableConfig = runSheetWorkflowRequestConfig(teamId = teamId, workflowId = workflowId, runSheetWorkflowRequest = runSheetWorkflowRequest)
 
         return request<RunSheetWorkflowRequest, QueuedIntegrationJobResponse>(
@@ -3870,7 +3870,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun runSheetWorkflowAsyncWithHttpInfo(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<QueuedIntegrationJobResponse?> {
+    suspend fun runSheetWorkflowAsyncWithHttpInfo(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<QueuedIntegrationJobResponse?> {
         val localVariableConfig = runSheetWorkflowRequestConfig(teamId = teamId, workflowId = workflowId, runSheetWorkflowRequest = runSheetWorkflowRequest)
 
         return requestAsync<RunSheetWorkflowRequest, QueuedIntegrationJobResponse>(
@@ -3883,10 +3883,10 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      *
      * @param teamId 
      * @param workflowId 
-     * @param runSheetWorkflowRequest  (optional)
+     * @param runSheetWorkflowRequest 
      * @return RequestConfig
      */
-    fun runSheetWorkflowRequestConfig(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest?) : RequestConfig<RunSheetWorkflowRequest> {
+    fun runSheetWorkflowRequestConfig(teamId: kotlin.String, workflowId: kotlin.String, runSheetWorkflowRequest: RunSheetWorkflowRequest) : RequestConfig<RunSheetWorkflowRequest> {
         val localVariableBody = runSheetWorkflowRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -4013,7 +4013,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Start Attio authorization
      * Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
      * @param teamId 
-     * @param startAttioOAuthRequest  (optional)
+     * @param startAttioOAuthRequest 
      * @return IntegrationOAuthStartResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -4023,7 +4023,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun startAttioOAuth(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
+    fun startAttioOAuth(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
         val localVarResponse = startAttioOAuthWithHttpInfo(teamId = teamId, startAttioOAuthRequest = startAttioOAuthRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -4042,7 +4042,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun startAttioOAuthAsync(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
+    suspend fun startAttioOAuthAsync(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
         val localVarResponse = startAttioOAuthAsyncWithHttpInfo(teamId = teamId, startAttioOAuthRequest = startAttioOAuthRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -4065,14 +4065,14 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Start Attio authorization
      * Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
      * @param teamId 
-     * @param startAttioOAuthRequest  (optional)
+     * @param startAttioOAuthRequest 
      * @return ApiResponse<IntegrationOAuthStartResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun startAttioOAuthWithHttpInfo(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
+    fun startAttioOAuthWithHttpInfo(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
         val localVariableConfig = startAttioOAuthRequestConfig(teamId = teamId, startAttioOAuthRequest = startAttioOAuthRequest)
 
         return request<StartAttioOAuthRequest, IntegrationOAuthStartResponse>(
@@ -4081,7 +4081,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun startAttioOAuthAsyncWithHttpInfo(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
+    suspend fun startAttioOAuthAsyncWithHttpInfo(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
         val localVariableConfig = startAttioOAuthRequestConfig(teamId = teamId, startAttioOAuthRequest = startAttioOAuthRequest)
 
         return requestAsync<StartAttioOAuthRequest, IntegrationOAuthStartResponse>(
@@ -4093,10 +4093,10 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * To obtain the request config of the operation startAttioOAuth
      *
      * @param teamId 
-     * @param startAttioOAuthRequest  (optional)
+     * @param startAttioOAuthRequest 
      * @return RequestConfig
      */
-    fun startAttioOAuthRequestConfig(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest?) : RequestConfig<StartAttioOAuthRequest> {
+    fun startAttioOAuthRequestConfig(teamId: kotlin.String, startAttioOAuthRequest: StartAttioOAuthRequest) : RequestConfig<StartAttioOAuthRequest> {
         val localVariableBody = startAttioOAuthRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -4118,7 +4118,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Start Google Sheets authorization
      * Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
      * @param teamId 
-     * @param startGoogleSheetsOAuthRequest  (optional)
+     * @param startGoogleSheetsOAuthRequest 
      * @return IntegrationOAuthStartResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -4128,7 +4128,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun startGoogleSheetsOAuth(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
+    fun startGoogleSheetsOAuth(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
         val localVarResponse = startGoogleSheetsOAuthWithHttpInfo(teamId = teamId, startGoogleSheetsOAuthRequest = startGoogleSheetsOAuthRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -4147,7 +4147,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun startGoogleSheetsOAuthAsync(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
+    suspend fun startGoogleSheetsOAuthAsync(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
         val localVarResponse = startGoogleSheetsOAuthAsyncWithHttpInfo(teamId = teamId, startGoogleSheetsOAuthRequest = startGoogleSheetsOAuthRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -4170,14 +4170,14 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Start Google Sheets authorization
      * Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
      * @param teamId 
-     * @param startGoogleSheetsOAuthRequest  (optional)
+     * @param startGoogleSheetsOAuthRequest 
      * @return ApiResponse<IntegrationOAuthStartResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun startGoogleSheetsOAuthWithHttpInfo(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
+    fun startGoogleSheetsOAuthWithHttpInfo(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
         val localVariableConfig = startGoogleSheetsOAuthRequestConfig(teamId = teamId, startGoogleSheetsOAuthRequest = startGoogleSheetsOAuthRequest)
 
         return request<StartGoogleSheetsOAuthRequest, IntegrationOAuthStartResponse>(
@@ -4186,7 +4186,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun startGoogleSheetsOAuthAsyncWithHttpInfo(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
+    suspend fun startGoogleSheetsOAuthAsyncWithHttpInfo(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
         val localVariableConfig = startGoogleSheetsOAuthRequestConfig(teamId = teamId, startGoogleSheetsOAuthRequest = startGoogleSheetsOAuthRequest)
 
         return requestAsync<StartGoogleSheetsOAuthRequest, IntegrationOAuthStartResponse>(
@@ -4198,10 +4198,10 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * To obtain the request config of the operation startGoogleSheetsOAuth
      *
      * @param teamId 
-     * @param startGoogleSheetsOAuthRequest  (optional)
+     * @param startGoogleSheetsOAuthRequest 
      * @return RequestConfig
      */
-    fun startGoogleSheetsOAuthRequestConfig(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest?) : RequestConfig<StartGoogleSheetsOAuthRequest> {
+    fun startGoogleSheetsOAuthRequestConfig(teamId: kotlin.String, startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest) : RequestConfig<StartGoogleSheetsOAuthRequest> {
         val localVariableBody = startGoogleSheetsOAuthRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -4252,7 +4252,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Starts authorization for the supported provider. Complete consent at authorizationUrl before configuring the connection. Provider-specific authorizationServer and resourceUrl inputs are validated by the server.
      * @param teamId 
      * @param provider 
-     * @param startIntegrationOAuthRequest  (optional)
+     * @param startIntegrationOAuthRequest 
      * @return IntegrationOAuthStartResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -4262,7 +4262,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun startIntegrationOAuth(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
+    fun startIntegrationOAuth(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
         val localVarResponse = startIntegrationOAuthWithHttpInfo(teamId = teamId, provider = provider, startIntegrationOAuthRequest = startIntegrationOAuthRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -4281,7 +4281,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun startIntegrationOAuthAsync(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest? = null, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
+    suspend fun startIntegrationOAuthAsync(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : IntegrationOAuthStartResponse {
         val localVarResponse = startIntegrationOAuthAsyncWithHttpInfo(teamId = teamId, provider = provider, startIntegrationOAuthRequest = startIntegrationOAuthRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -4305,14 +4305,14 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      * Starts authorization for the supported provider. Complete consent at authorizationUrl before configuring the connection. Provider-specific authorizationServer and resourceUrl inputs are validated by the server.
      * @param teamId 
      * @param provider 
-     * @param startIntegrationOAuthRequest  (optional)
+     * @param startIntegrationOAuthRequest 
      * @return ApiResponse<IntegrationOAuthStartResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun startIntegrationOAuthWithHttpInfo(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
+    fun startIntegrationOAuthWithHttpInfo(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
         val localVariableConfig = startIntegrationOAuthRequestConfig(teamId = teamId, provider = provider, startIntegrationOAuthRequest = startIntegrationOAuthRequest)
 
         return request<StartIntegrationOAuthRequest, IntegrationOAuthStartResponse>(
@@ -4321,7 +4321,7 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun startIntegrationOAuthAsyncWithHttpInfo(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
+    suspend fun startIntegrationOAuthAsyncWithHttpInfo(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<IntegrationOAuthStartResponse?> {
         val localVariableConfig = startIntegrationOAuthRequestConfig(teamId = teamId, provider = provider, startIntegrationOAuthRequest = startIntegrationOAuthRequest)
 
         return requestAsync<StartIntegrationOAuthRequest, IntegrationOAuthStartResponse>(
@@ -4334,10 +4334,10 @@ open class IntegrationsApi(client: Call.Factory? = null, requestTimeout: java.ti
      *
      * @param teamId 
      * @param provider 
-     * @param startIntegrationOAuthRequest  (optional)
+     * @param startIntegrationOAuthRequest 
      * @return RequestConfig
      */
-    fun startIntegrationOAuthRequestConfig(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest?) : RequestConfig<StartIntegrationOAuthRequest> {
+    fun startIntegrationOAuthRequestConfig(teamId: kotlin.String, provider: ProviderStartIntegrationOAuth, startIntegrationOAuthRequest: StartIntegrationOAuthRequest) : RequestConfig<StartIntegrationOAuthRequest> {
         val localVariableBody = startIntegrationOAuthRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
