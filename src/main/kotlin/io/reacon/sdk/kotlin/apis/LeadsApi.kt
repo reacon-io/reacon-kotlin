@@ -736,7 +736,7 @@ open class LeadsApi(client: Call.Factory? = null, requestTimeout: java.time.Dura
      * Update a lead
      * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * @param leadId 
-     * @param updateLeadRequest 
+     * @param updateLeadRequest  (optional)
      * @return UpdateLeadResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -746,7 +746,7 @@ open class LeadsApi(client: Call.Factory? = null, requestTimeout: java.time.Dura
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateLead(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest, requestOptions: RequestOptions = RequestOptions()) : UpdateLeadResponse {
+    fun updateLead(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest? = null, requestOptions: RequestOptions = RequestOptions()) : UpdateLeadResponse {
         val localVarResponse = updateLeadWithHttpInfo(leadId = leadId, updateLeadRequest = updateLeadRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -765,7 +765,7 @@ open class LeadsApi(client: Call.Factory? = null, requestTimeout: java.time.Dura
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun updateLeadAsync(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest, requestOptions: RequestOptions = RequestOptions()) : UpdateLeadResponse {
+    suspend fun updateLeadAsync(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest? = null, requestOptions: RequestOptions = RequestOptions()) : UpdateLeadResponse {
         val localVarResponse = updateLeadAsyncWithHttpInfo(leadId = leadId, updateLeadRequest = updateLeadRequest, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
@@ -788,14 +788,14 @@ open class LeadsApi(client: Call.Factory? = null, requestTimeout: java.time.Dura
      * Update a lead
      * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * @param leadId 
-     * @param updateLeadRequest 
+     * @param updateLeadRequest  (optional)
      * @return ApiResponse<UpdateLeadResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateLeadWithHttpInfo(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<UpdateLeadResponse?> {
+    fun updateLeadWithHttpInfo(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<UpdateLeadResponse?> {
         val localVariableConfig = updateLeadRequestConfig(leadId = leadId, updateLeadRequest = updateLeadRequest)
 
         return request<UpdateLeadRequest, UpdateLeadResponse>(
@@ -804,7 +804,7 @@ open class LeadsApi(client: Call.Factory? = null, requestTimeout: java.time.Dura
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun updateLeadAsyncWithHttpInfo(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<UpdateLeadResponse?> {
+    suspend fun updateLeadAsyncWithHttpInfo(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<UpdateLeadResponse?> {
         val localVariableConfig = updateLeadRequestConfig(leadId = leadId, updateLeadRequest = updateLeadRequest)
 
         return requestAsync<UpdateLeadRequest, UpdateLeadResponse>(
@@ -816,10 +816,10 @@ open class LeadsApi(client: Call.Factory? = null, requestTimeout: java.time.Dura
      * To obtain the request config of the operation updateLead
      *
      * @param leadId 
-     * @param updateLeadRequest 
+     * @param updateLeadRequest  (optional)
      * @return RequestConfig
      */
-    fun updateLeadRequestConfig(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest) : RequestConfig<UpdateLeadRequest> {
+    fun updateLeadRequestConfig(leadId: kotlin.String, updateLeadRequest: UpdateLeadRequest?) : RequestConfig<UpdateLeadRequest> {
         val localVariableBody = updateLeadRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
