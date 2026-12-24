@@ -1,5 +1,5 @@
 group 'io.reacon'
-version '11.0.0-beta.2'
+version '11.0.0-beta.3'
 
 wrapper {
     gradleVersion = '8.14.5'
@@ -74,7 +74,7 @@ publishing {
         maven(MavenPublication) {
             groupId = 'io.reacon'
             artifactId = 'reacon-kotlin'
-            version = '11.0.0-beta.2'
+            version = '11.0.0-beta.3'
             from components.java
         }
     }
