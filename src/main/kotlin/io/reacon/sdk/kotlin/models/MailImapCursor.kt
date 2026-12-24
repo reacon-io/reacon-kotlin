@@ -23,6 +23,7 @@
 
 package io.reacon.sdk.kotlin.models
 
+import io.reacon.sdk.kotlin.models.MailImapSkippedMessages
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
@@ -32,6 +33,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param lastUid 
  * @param mailboxPath 
  * @param uidValidity 
+ * @param skipped 
  */
 
 
@@ -49,15 +51,19 @@ data class MailImapCursor (
     @get:JsonProperty("uidValidity")
     val uidValidity: kotlin.String,
 
+    @param:JsonProperty("skipped")
+    @get:JsonProperty("skipped")
+    val skipped: MailImapSkippedMessages? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("lastUid", "mailboxPath", "uidValidity"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("lastUid", "mailboxPath", "uidValidity", if (skipped != null) "skipped" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("lastUid", "mailboxPath", "uidValidity")
+    override val reaconKnownFields: Set<String> get() = setOf("lastUid", "mailboxPath", "uidValidity", "skipped")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("lastUid", "mailboxPath", "uidValidity")
-    override fun reaconNullFields(): Set<String> = setOfNotNull()
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (skipped == null) "skipped" else null)
 
 
 
