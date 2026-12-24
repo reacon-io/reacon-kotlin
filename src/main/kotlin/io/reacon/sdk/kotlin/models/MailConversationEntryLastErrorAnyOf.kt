@@ -34,6 +34,7 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param message 
  * @param outcome 
  * @param retryAfterMs 
+ * @param scope `sender`: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
  */
 
 
@@ -55,15 +56,20 @@ data class MailConversationEntryLastErrorAnyOf (
     @get:JsonProperty("retryAfterMs")
     val retryAfterMs: java.math.BigDecimal? = null,
 
+    /* `sender`: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message. */
+    @param:JsonProperty("scope")
+    @get:JsonProperty("scope")
+    val scope: MailConversationEntryLastErrorAnyOf.Scope? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("code", "message", "outcome", if (retryAfterMs != null) "retryAfterMs" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("code", "message", "outcome", if (retryAfterMs != null) "retryAfterMs" else null, if (scope != null) "scope" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("code", "message", "outcome", "retryAfterMs")
+    override val reaconKnownFields: Set<String> get() = setOf("code", "message", "outcome", "retryAfterMs", "scope")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("code", "message", "outcome")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (retryAfterMs == null) "retryAfterMs" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (retryAfterMs == null) "retryAfterMs" else null, if (scope == null) "scope" else null)
 
 
     /**
@@ -73,6 +79,14 @@ data class MailConversationEntryLastErrorAnyOf (
      */
     enum class Outcome(@get:JsonValue val value: kotlin.String) {
         @JsonProperty(value = "temporary_failure") TEMPORARY_FAILURE("temporary_failure");
+    }
+    /**
+     * `sender`: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+     *
+     * Values: SENDER
+     */
+    enum class Scope(@get:JsonValue val value: kotlin.String) {
+        @JsonProperty(value = "sender") SENDER("sender");
     }
 
 }
