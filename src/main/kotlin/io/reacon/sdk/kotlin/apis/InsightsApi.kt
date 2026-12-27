@@ -58,9 +58,8 @@ open class InsightsApi(client: Call.Factory? = null, requestTimeout: java.time.D
     /**
      * GET /v1/insights/{email}
      * Find the pages and platforms that show an email
-     * Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
      * @param email 
-     * @param price The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)
      * @return InsightsResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -70,8 +69,8 @@ open class InsightsApi(client: Call.Factory? = null, requestTimeout: java.time.D
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getEmailInsights(email: kotlin.String, price: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : InsightsResponse {
-        val localVarResponse = getEmailInsightsWithHttpInfo(email = email, price = price, requestOptions = requestOptions)
+    fun getEmailInsights(email: kotlin.String, requestOptions: RequestOptions = RequestOptions()) : InsightsResponse {
+        val localVarResponse = getEmailInsightsWithHttpInfo(email = email, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as InsightsResponse
@@ -89,8 +88,8 @@ open class InsightsApi(client: Call.Factory? = null, requestTimeout: java.time.D
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun getEmailInsightsAsync(email: kotlin.String, price: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : InsightsResponse {
-        val localVarResponse = getEmailInsightsAsyncWithHttpInfo(email = email, price = price, requestOptions = requestOptions)
+    suspend fun getEmailInsightsAsync(email: kotlin.String, requestOptions: RequestOptions = RequestOptions()) : InsightsResponse {
+        val localVarResponse = getEmailInsightsAsyncWithHttpInfo(email = email, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as InsightsResponse
@@ -110,17 +109,16 @@ open class InsightsApi(client: Call.Factory? = null, requestTimeout: java.time.D
     /**
      * GET /v1/insights/{email}
      * Find the pages and platforms that show an email
-     * Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
      * @param email 
-     * @param price The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)
      * @return ApiResponse<InsightsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getEmailInsightsWithHttpInfo(email: kotlin.String, price: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<InsightsResponse?> {
-        val localVariableConfig = getEmailInsightsRequestConfig(email = email, price = price)
+    fun getEmailInsightsWithHttpInfo(email: kotlin.String, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<InsightsResponse?> {
+        val localVariableConfig = getEmailInsightsRequestConfig(email = email)
 
         return request<Unit, InsightsResponse>(
             localVariableConfig, requestOptions
@@ -128,8 +126,8 @@ open class InsightsApi(client: Call.Factory? = null, requestTimeout: java.time.D
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun getEmailInsightsAsyncWithHttpInfo(email: kotlin.String, price: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<InsightsResponse?> {
-        val localVariableConfig = getEmailInsightsRequestConfig(email = email, price = price)
+    suspend fun getEmailInsightsAsyncWithHttpInfo(email: kotlin.String, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<InsightsResponse?> {
+        val localVariableConfig = getEmailInsightsRequestConfig(email = email)
 
         return requestAsync<Unit, InsightsResponse>(
             localVariableConfig, requestOptions
@@ -140,17 +138,11 @@ open class InsightsApi(client: Call.Factory? = null, requestTimeout: java.time.D
      * To obtain the request config of the operation getEmailInsights
      *
      * @param email 
-     * @param price The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)
      * @return RequestConfig
      */
-    fun getEmailInsightsRequestConfig(email: kotlin.String, price: kotlin.Int?) : RequestConfig<Unit> {
+    fun getEmailInsightsRequestConfig(email: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
-            .apply {
-                if (price != null) {
-                    put("price", listOf(price.toString()))
-                }
-            }
+        val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 

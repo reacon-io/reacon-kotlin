@@ -23,7 +23,7 @@
 
 package io.reacon.sdk.kotlin.models
 
-import io.reacon.sdk.kotlin.models.EmailRevealResponseMentionsInner
+import io.reacon.sdk.kotlin.models.EmailPageResultsInnerSourcesInner
 import io.reacon.sdk.kotlin.models.EmailRevealResponseProfile
 
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -31,22 +31,22 @@ import com.fasterxml.jackson.annotation.JsonProperty
 /**
  * 
  *
+ * @param mentions Always an empty list. Use listEmailMentions for the sources.
  * @param profile 
- * @param mentions No longer returned, removed in the next release. Use listEmailMentions.
  */
 
 
 data class EmailRevealResponse (
 
-    @param:JsonProperty(value = "profile", required = true)
-    @get:JsonProperty("profile")
-    val profile: EmailRevealResponseProfile,
-
-    /* No longer returned, removed in the next release. Use listEmailMentions. */
+    /* Always an empty list. Use listEmailMentions for the sources. */
     @param:JsonProperty("mentions")
     @get:JsonProperty("mentions")
     @Deprecated(message = "This property is deprecated.")
-    val mentions: kotlin.collections.List<EmailRevealResponseMentionsInner>? = null,
+    val mentions: kotlin.collections.List<EmailPageResultsInnerSourcesInner>,
+
+    @param:JsonProperty(value = "profile", required = true)
+    @get:JsonProperty("profile")
+    val profile: EmailRevealResponseProfile,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override var reaconFieldPresence: Set<String> = setOfNotNull("profile"),
