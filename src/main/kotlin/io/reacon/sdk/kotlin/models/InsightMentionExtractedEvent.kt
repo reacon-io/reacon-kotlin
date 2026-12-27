@@ -32,11 +32,14 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param domain 
  * @param email 
  * @param emailMoved 
+ * @param firstSeen 
  * @param index 
  * @param kind Known values: mention_extracted. Clients preserve future values.
+ * @param lastSeen 
  * @param sourceType 
  * @param sourceUrl 
  * @param total 
+ * @param excerpt 
  */
 
 
@@ -54,6 +57,10 @@ data class InsightMentionExtractedEvent (
     @get:JsonProperty("emailMoved")
     val emailMoved: kotlin.Boolean,
 
+    @param:JsonProperty(value = "firstSeen", required = true)
+    @get:JsonProperty("firstSeen")
+    val firstSeen: kotlin.String,
+
     @param:JsonProperty(value = "index", required = true)
     @get:JsonProperty("index")
     val index: kotlin.Int,
@@ -62,6 +69,10 @@ data class InsightMentionExtractedEvent (
     @param:JsonProperty(value = "kind", required = true)
     @get:JsonProperty("kind")
     val kind: kotlin.String,
+
+    @param:JsonProperty(value = "lastSeen", required = true)
+    @get:JsonProperty("lastSeen")
+    val lastSeen: kotlin.String,
 
     @param:JsonProperty(value = "sourceType", required = true)
     @get:JsonProperty("sourceType")
@@ -75,17 +86,21 @@ data class InsightMentionExtractedEvent (
     @get:JsonProperty("total")
     val total: kotlin.Int,
 
+    @param:JsonProperty("excerpt")
+    @get:JsonProperty("excerpt")
+    val excerpt: kotlin.String? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("domain", "email", "emailMoved", "index", "kind", "sourceType", "sourceUrl", "total"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("domain", "email", "emailMoved", "firstSeen", "index", "kind", "lastSeen", "sourceType", "sourceUrl", "total", if (excerpt != null) "excerpt" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("domain", "email", "emailMoved", "index", "kind", "sourceType", "sourceUrl", "total")
+    override val reaconKnownFields: Set<String> get() = setOf("domain", "email", "emailMoved", "firstSeen", "index", "kind", "lastSeen", "sourceType", "sourceUrl", "total", "excerpt")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconRequiredFields: Set<String> get() = setOf("domain", "email", "emailMoved", "index", "kind", "sourceType", "sourceUrl", "total")
-    override fun reaconNullFields(): Set<String> = setOfNotNull()
+    override val reaconRequiredFields: Set<String> get() = setOf("domain", "email", "emailMoved", "firstSeen", "index", "kind", "lastSeen", "sourceType", "sourceUrl", "total")
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (excerpt == null) "excerpt" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

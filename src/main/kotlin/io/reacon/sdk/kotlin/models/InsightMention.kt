@@ -37,6 +37,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param sourceType 
  * @param sourceUrl 
  * @param error 
+ * @param excerpt 
  * @param insight 
  */
 
@@ -71,21 +72,25 @@ data class InsightMention (
     @get:JsonProperty("error")
     val error: kotlin.String? = null,
 
+    @param:JsonProperty("excerpt")
+    @get:JsonProperty("excerpt")
+    val excerpt: kotlin.String? = null,
+
     @param:JsonProperty("insight")
     @get:JsonProperty("insight")
     val insight: PersonInsight? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("domain", "emailMoved", "firstSeen", "lastSeen", "sourceType", "sourceUrl", if (error != null) "error" else null, if (insight != null) "insight" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("domain", "emailMoved", "firstSeen", "lastSeen", "sourceType", "sourceUrl", if (error != null) "error" else null, if (excerpt != null) "excerpt" else null, if (insight != null) "insight" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("domain", "emailMoved", "firstSeen", "lastSeen", "sourceType", "sourceUrl", "error", "insight")
+    override val reaconKnownFields: Set<String> get() = setOf("domain", "emailMoved", "firstSeen", "lastSeen", "sourceType", "sourceUrl", "error", "excerpt", "insight")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("domain", "emailMoved", "firstSeen", "lastSeen", "sourceType", "sourceUrl")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (error == null) "error" else null, if (insight == null) "insight" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (error == null) "error" else null, if (excerpt == null) "excerpt" else null, if (insight == null) "insight" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties
