@@ -23,7 +23,7 @@
 
 package io.reacon.sdk.kotlin.models
 
-import io.reacon.sdk.kotlin.models.EmailPageResultsInnerSourcesInner
+import io.reacon.sdk.kotlin.models.EmailRevealResponseMentionsInner
 import io.reacon.sdk.kotlin.models.EmailRevealResponseProfile
 
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -31,29 +31,31 @@ import com.fasterxml.jackson.annotation.JsonProperty
 /**
  * 
  *
- * @param mentions 
  * @param profile 
+ * @param mentions No longer returned, removed in the next release. Use listEmailMentions.
  */
 
 
 data class EmailRevealResponse (
 
-    @param:JsonProperty(value = "mentions", required = true)
-    @get:JsonProperty("mentions")
-    val mentions: kotlin.collections.List<EmailPageResultsInnerSourcesInner>,
-
     @param:JsonProperty(value = "profile", required = true)
     @get:JsonProperty("profile")
     val profile: EmailRevealResponseProfile,
 
+    /* No longer returned, removed in the next release. Use listEmailMentions. */
+    @param:JsonProperty("mentions")
+    @get:JsonProperty("mentions")
+    @Deprecated(message = "This property is deprecated.")
+    val mentions: kotlin.collections.List<EmailRevealResponseMentionsInner>? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("mentions", "profile"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("profile"),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("mentions", "profile")
+    override val reaconKnownFields: Set<String> get() = setOf("profile")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconRequiredFields: Set<String> get() = setOf("mentions", "profile")
+    override val reaconRequiredFields: Set<String> get() = setOf("profile")
     override fun reaconNullFields(): Set<String> = setOfNotNull()
 
 

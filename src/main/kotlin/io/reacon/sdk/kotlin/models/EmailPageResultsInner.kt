@@ -23,7 +23,6 @@
 
 package io.reacon.sdk.kotlin.models
 
-import io.reacon.sdk.kotlin.models.EmailPageResultsInnerSourcesInner
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
@@ -39,6 +38,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param score 
  * @param status Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
  * @param updatedAt 
+ * @param activeSources 
  * @param category 
  * @param email 
  * @param firstName 
@@ -46,8 +46,6 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param lastName 
  * @param linkedin 
  * @param position 
- * @param sources 
- * @param sourcesNextCursor 
  */
 
 
@@ -90,6 +88,10 @@ data class EmailPageResultsInner (
     @get:JsonProperty("updated_at")
     val updatedAt: kotlin.String,
 
+    @param:JsonProperty("active_sources")
+    @get:JsonProperty("active_sources")
+    val activeSources: kotlin.Int? = null,
+
     @param:JsonProperty("category")
     @get:JsonProperty("category")
     val category: kotlin.String? = null,
@@ -118,23 +120,15 @@ data class EmailPageResultsInner (
     @get:JsonProperty("position")
     val position: kotlin.String? = null,
 
-    @param:JsonProperty("sources")
-    @get:JsonProperty("sources")
-    val sources: kotlin.collections.List<EmailPageResultsInnerSourcesInner>? = null,
-
-    @param:JsonProperty("sourcesNextCursor")
-    @get:JsonProperty("sourcesNextCursor")
-    val sourcesNextCursor: kotlin.String? = null,
-
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("created_at", "domain", "first_seen", "id", "last_seen", "revealed", "score", "status", "updated_at", if (category != null) "category" else null, if (email != null) "email" else null, if (firstName != null) "first_name" else null, if (fullName != null) "full_name" else null, if (lastName != null) "last_name" else null, if (linkedin != null) "linkedin" else null, if (position != null) "position" else null, if (sources != null) "sources" else null, if (sourcesNextCursor != null) "sourcesNextCursor" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("created_at", "domain", "first_seen", "id", "last_seen", "revealed", "score", "status", "updated_at", if (activeSources != null) "active_sources" else null, if (category != null) "category" else null, if (email != null) "email" else null, if (firstName != null) "first_name" else null, if (fullName != null) "full_name" else null, if (lastName != null) "last_name" else null, if (linkedin != null) "linkedin" else null, if (position != null) "position" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("created_at", "domain", "first_seen", "id", "last_seen", "revealed", "score", "status", "updated_at", "category", "email", "first_name", "full_name", "last_name", "linkedin", "position", "sources", "sourcesNextCursor")
+    override val reaconKnownFields: Set<String> get() = setOf("created_at", "domain", "first_seen", "id", "last_seen", "revealed", "score", "status", "updated_at", "active_sources", "category", "email", "first_name", "full_name", "last_name", "linkedin", "position")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("created_at", "domain", "first_seen", "id", "last_seen", "revealed", "score", "status", "updated_at")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (category == null) "category" else null, if (email == null) "email" else null, if (firstName == null) "first_name" else null, if (fullName == null) "full_name" else null, if (lastName == null) "last_name" else null, if (linkedin == null) "linkedin" else null, if (position == null) "position" else null, if (sources == null) "sources" else null, if (sourcesNextCursor == null) "sourcesNextCursor" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (activeSources == null) "active_sources" else null, if (category == null) "category" else null, if (email == null) "email" else null, if (firstName == null) "first_name" else null, if (fullName == null) "full_name" else null, if (lastName == null) "last_name" else null, if (linkedin == null) "linkedin" else null, if (position == null) "position" else null)
 
 
 

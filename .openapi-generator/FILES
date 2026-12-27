@@ -101,8 +101,8 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/EmailNotFoundError.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/EmailNotFoundErrorError.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/EmailPage.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/EmailPageResultsInner.kt
-src/main/kotlin/io/reacon/sdk/kotlin/models/EmailPageResultsInnerSourcesInner.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/EmailRevealResponse.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/EmailRevealResponseMentionsInner.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/EmailRevealResponseProfile.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/ExcelWorkbookInspectionResponse.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/ExcelWorkbookInspectionResponseInspection.kt
@@ -145,6 +145,7 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/InsightRole.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightSocialProfile.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightSource.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightStartedEvent.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/InsightsRequiredError.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightsResponse.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InspectCodaTableRequest.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InspectExcelWorkbookRequest.kt
