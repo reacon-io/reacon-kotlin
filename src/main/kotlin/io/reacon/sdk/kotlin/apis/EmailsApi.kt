@@ -33,7 +33,6 @@ import io.reacon.sdk.kotlin.models.EmailMentionsPage
 import io.reacon.sdk.kotlin.models.EmailNotFoundError
 import io.reacon.sdk.kotlin.models.EmailPage
 import io.reacon.sdk.kotlin.models.EmailRevealResponse
-import io.reacon.sdk.kotlin.models.InsightsRequiredError
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
@@ -164,7 +163,7 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails/{email}/mentions
      * List sources mentioning an email
-     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED and insightsUrl, the page that opens it. A page holds at most 50 sources: a higher limit is accepted and answered with 50, so follow nextCursor to read them all. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @param email 
      * @param limit  (optional)
      * @param cursor  (optional)
@@ -219,7 +218,7 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails/{email}/mentions
      * List sources mentioning an email
-     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED and insightsUrl, the page that opens it. A page holds at most 50 sources: a higher limit is accepted and answered with 50, so follow nextCursor to read them all. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @param email 
      * @param limit  (optional)
      * @param cursor  (optional)
@@ -304,11 +303,12 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails
      * List and reveal emails for a domain
-     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @param domain 
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
+     * @param sourcesLimit Accepted and ignored: this list no longer carries sources. (optional)
      * @param onlyIfFree  (optional)
      * @param xReaconCursor Overrides the query cursor. (optional)
      * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
@@ -321,8 +321,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listEmails(domain: kotlin.String, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, onlyIfFree: OnlyIfFreeListEmails? = null, xReaconCursor: kotlin.String? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailPage {
-        val localVarResponse = listEmailsWithHttpInfo(domain = domain, limit = limit, offset = offset, cursor = cursor, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
+    fun listEmails(domain: kotlin.String, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, sourcesLimit: kotlin.Int? = null, onlyIfFree: OnlyIfFreeListEmails? = null, xReaconCursor: kotlin.String? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailPage {
+        val localVarResponse = listEmailsWithHttpInfo(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailPage
@@ -340,8 +340,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun listEmailsAsync(domain: kotlin.String, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, onlyIfFree: OnlyIfFreeListEmails? = null, xReaconCursor: kotlin.String? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailPage {
-        val localVarResponse = listEmailsAsyncWithHttpInfo(domain = domain, limit = limit, offset = offset, cursor = cursor, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
+    suspend fun listEmailsAsync(domain: kotlin.String, limit: kotlin.Int? = null, offset: kotlin.Int? = null, cursor: kotlin.String? = null, sourcesLimit: kotlin.Int? = null, onlyIfFree: OnlyIfFreeListEmails? = null, xReaconCursor: kotlin.String? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailPage {
+        val localVarResponse = listEmailsAsyncWithHttpInfo(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailPage
@@ -361,11 +361,12 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails
      * List and reveal emails for a domain
-     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @param domain 
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
+     * @param sourcesLimit Accepted and ignored: this list no longer carries sources. (optional)
      * @param onlyIfFree  (optional)
      * @param xReaconCursor Overrides the query cursor. (optional)
      * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
@@ -375,8 +376,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listEmailsWithHttpInfo(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailPage?> {
-        val localVariableConfig = listEmailsRequestConfig(domain = domain, limit = limit, offset = offset, cursor = cursor, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit)
+    fun listEmailsWithHttpInfo(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailPage?> {
+        val localVariableConfig = listEmailsRequestConfig(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit)
 
         return request<Unit, EmailPage>(
             localVariableConfig, requestOptions
@@ -384,8 +385,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun listEmailsAsyncWithHttpInfo(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailPage?> {
-        val localVariableConfig = listEmailsRequestConfig(domain = domain, limit = limit, offset = offset, cursor = cursor, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit)
+    suspend fun listEmailsAsyncWithHttpInfo(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailPage?> {
+        val localVariableConfig = listEmailsRequestConfig(domain = domain, limit = limit, offset = offset, cursor = cursor, sourcesLimit = sourcesLimit, onlyIfFree = onlyIfFree, xReaconCursor = xReaconCursor, xReaconLimit = xReaconLimit)
 
         return requestAsync<Unit, EmailPage>(
             localVariableConfig, requestOptions
@@ -399,12 +400,13 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
+     * @param sourcesLimit Accepted and ignored: this list no longer carries sources. (optional)
      * @param onlyIfFree  (optional)
      * @param xReaconCursor Overrides the query cursor. (optional)
      * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
      * @return RequestConfig
      */
-    fun listEmailsRequestConfig(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listEmailsRequestConfig(domain: kotlin.String, limit: kotlin.Int?, offset: kotlin.Int?, cursor: kotlin.String?, sourcesLimit: kotlin.Int?, onlyIfFree: OnlyIfFreeListEmails?, xReaconCursor: kotlin.String?, xReaconLimit: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -417,6 +419,9 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
                 }
                 if (cursor != null) {
                     put("cursor", listOf(cursor.toString()))
+                }
+                if (sourcesLimit != null) {
+                    put("sourcesLimit", listOf(sourcesLimit.toString()))
                 }
                 if (onlyIfFree != null) {
                     put("onlyIfFree", listOf(onlyIfFree.value))
@@ -440,9 +445,10 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails/{email}
      * Reveal an email profile
-     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * @param email 
-     * @param limit Ignored, removed in the next release. (optional)
+     * @param limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param xReaconLimit Accepted and ignored: a reveal no longer carries sources. (optional)
      * @return EmailRevealResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -452,8 +458,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun revealEmail(email: kotlin.String, limit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
-        val localVarResponse = revealEmailWithHttpInfo(email = email, limit = limit, requestOptions = requestOptions)
+    fun revealEmail(email: kotlin.String, limit: kotlin.Int? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
+        val localVarResponse = revealEmailWithHttpInfo(email = email, limit = limit, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailRevealResponse
@@ -471,8 +477,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun revealEmailAsync(email: kotlin.String, limit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
-        val localVarResponse = revealEmailAsyncWithHttpInfo(email = email, limit = limit, requestOptions = requestOptions)
+    suspend fun revealEmailAsync(email: kotlin.String, limit: kotlin.Int? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
+        val localVarResponse = revealEmailAsyncWithHttpInfo(email = email, limit = limit, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailRevealResponse
@@ -492,17 +498,18 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails/{email}
      * Reveal an email profile
-     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * @param email 
-     * @param limit Ignored, removed in the next release. (optional)
+     * @param limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param xReaconLimit Accepted and ignored: a reveal no longer carries sources. (optional)
      * @return ApiResponse<EmailRevealResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun revealEmailWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
-        val localVariableConfig = revealEmailRequestConfig(email = email, limit = limit)
+    fun revealEmailWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
+        val localVariableConfig = revealEmailRequestConfig(email = email, limit = limit, xReaconLimit = xReaconLimit)
 
         return request<Unit, EmailRevealResponse>(
             localVariableConfig, requestOptions
@@ -510,8 +517,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun revealEmailAsyncWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
-        val localVariableConfig = revealEmailRequestConfig(email = email, limit = limit)
+    suspend fun revealEmailAsyncWithHttpInfo(email: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
+        val localVariableConfig = revealEmailRequestConfig(email = email, limit = limit, xReaconLimit = xReaconLimit)
 
         return requestAsync<Unit, EmailRevealResponse>(
             localVariableConfig, requestOptions
@@ -522,10 +529,11 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * To obtain the request config of the operation revealEmail
      *
      * @param email 
-     * @param limit Ignored, removed in the next release. (optional)
+     * @param limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param xReaconLimit Accepted and ignored: a reveal no longer carries sources. (optional)
      * @return RequestConfig
      */
-    fun revealEmailRequestConfig(email: kotlin.String, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun revealEmailRequestConfig(email: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -535,6 +543,7 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
+        xReaconLimit?.apply { localVariableHeaders["x-reacon-limit"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -549,9 +558,10 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails/id/{id}
      * Reveal an email profile by ID
-     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * @param id 
-     * @param limit Ignored, removed in the next release. (optional)
+     * @param limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param xReaconLimit Accepted and ignored: a reveal no longer carries sources. (optional)
      * @return EmailRevealResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -561,8 +571,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun revealEmailById(id: kotlin.String, limit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
-        val localVarResponse = revealEmailByIdWithHttpInfo(id = id, limit = limit, requestOptions = requestOptions)
+    fun revealEmailById(id: kotlin.String, limit: kotlin.Int? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
+        val localVarResponse = revealEmailByIdWithHttpInfo(id = id, limit = limit, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailRevealResponse
@@ -580,8 +590,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun revealEmailByIdAsync(id: kotlin.String, limit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
-        val localVarResponse = revealEmailByIdAsyncWithHttpInfo(id = id, limit = limit, requestOptions = requestOptions)
+    suspend fun revealEmailByIdAsync(id: kotlin.String, limit: kotlin.Int? = null, xReaconLimit: kotlin.Int? = null, requestOptions: RequestOptions = RequestOptions()) : EmailRevealResponse {
+        val localVarResponse = revealEmailByIdAsyncWithHttpInfo(id = id, limit = limit, xReaconLimit = xReaconLimit, requestOptions = requestOptions)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EmailRevealResponse
@@ -601,17 +611,18 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     /**
      * GET /v1/emails/id/{id}
      * Reveal an email profile by ID
-     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * @param id 
-     * @param limit Ignored, removed in the next release. (optional)
+     * @param limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param xReaconLimit Accepted and ignored: a reveal no longer carries sources. (optional)
      * @return ApiResponse<EmailRevealResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun revealEmailByIdWithHttpInfo(id: kotlin.String, limit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
-        val localVariableConfig = revealEmailByIdRequestConfig(id = id, limit = limit)
+    fun revealEmailByIdWithHttpInfo(id: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
+        val localVariableConfig = revealEmailByIdRequestConfig(id = id, limit = limit, xReaconLimit = xReaconLimit)
 
         return request<Unit, EmailRevealResponse>(
             localVariableConfig, requestOptions
@@ -619,8 +630,8 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
     }
 
     /** Cancellable coroutine counterpart; shares the blocking method's wire contract. */
-    suspend fun revealEmailByIdAsyncWithHttpInfo(id: kotlin.String, limit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
-        val localVariableConfig = revealEmailByIdRequestConfig(id = id, limit = limit)
+    suspend fun revealEmailByIdAsyncWithHttpInfo(id: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?, requestOptions: RequestOptions = RequestOptions()) : ApiResponse<EmailRevealResponse?> {
+        val localVariableConfig = revealEmailByIdRequestConfig(id = id, limit = limit, xReaconLimit = xReaconLimit)
 
         return requestAsync<Unit, EmailRevealResponse>(
             localVariableConfig, requestOptions
@@ -631,10 +642,11 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
      * To obtain the request config of the operation revealEmailById
      *
      * @param id 
-     * @param limit Ignored, removed in the next release. (optional)
+     * @param limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param xReaconLimit Accepted and ignored: a reveal no longer carries sources. (optional)
      * @return RequestConfig
      */
-    fun revealEmailByIdRequestConfig(id: kotlin.String, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun revealEmailByIdRequestConfig(id: kotlin.String, limit: kotlin.Int?, xReaconLimit: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -644,6 +656,7 @@ open class EmailsApi(client: Call.Factory? = null, requestTimeout: java.time.Dur
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
+        xReaconLimit?.apply { localVariableHeaders["x-reacon-limit"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.GET,

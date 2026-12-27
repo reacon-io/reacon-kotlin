@@ -38,7 +38,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  */
 
 
-data class EmailRevealResponseMentionsInner (
+data class EmailPageResultsInnerSourcesInner (
 
     @param:JsonProperty(value = "domain", required = true)
     @get:JsonProperty("domain")
