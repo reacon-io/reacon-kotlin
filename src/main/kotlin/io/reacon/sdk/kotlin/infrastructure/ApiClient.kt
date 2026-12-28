@@ -32,7 +32,7 @@ import com.fasterxml.jackson.core.type.TypeReference
 
 val EMPTY_REQUEST: RequestBody = ByteArray(0).toRequestBody()
 
-open class ApiClient(client: Call.Factory? = null, val requestTimeout: java.time.Duration = java.time.Duration.ofSeconds(30)) : AutoCloseable {
+open class ApiClient(client: Call.Factory? = null, val requestTimeout: java.time.Duration = io.reacon.sdk.kotlin.infrastructure.HttpPolicy.DEFAULT_TIMEOUT) : AutoCloseable {
     val baseUrl: String get() = "https://api.reacon.io"
     private val ownsTransport = client == null
     val client: Call.Factory = when (client) {

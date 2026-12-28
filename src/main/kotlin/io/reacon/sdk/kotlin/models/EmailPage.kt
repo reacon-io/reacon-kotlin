@@ -32,6 +32,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param nextCursor 
  * @param results 
+ * @param limitedByPlan True when the page ends where the free plan does and there are more emails.
+ * @param total Every email known at the domain, whatever this page shows.
  */
 
 
@@ -45,15 +47,25 @@ data class EmailPage (
     @get:JsonProperty("results")
     val results: kotlin.collections.List<EmailPageResultsInner>,
 
+    /* True when the page ends where the free plan does and there are more emails. */
+    @param:JsonProperty("limitedByPlan")
+    @get:JsonProperty("limitedByPlan")
+    val limitedByPlan: kotlin.Boolean? = null,
+
+    /* Every email known at the domain, whatever this page shows. */
+    @param:JsonProperty("total")
+    @get:JsonProperty("total")
+    val total: kotlin.Int? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("nextCursor", "results"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("nextCursor", "results", if (limitedByPlan != null) "limitedByPlan" else null, if (total != null) "total" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("nextCursor", "results")
+    override val reaconKnownFields: Set<String> get() = setOf("nextCursor", "results", "limitedByPlan", "total")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("nextCursor", "results")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (nextCursor == null) "nextCursor" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (nextCursor == null) "nextCursor" else null, if (limitedByPlan == null) "limitedByPlan" else null, if (total == null) "total" else null)
 
 
 

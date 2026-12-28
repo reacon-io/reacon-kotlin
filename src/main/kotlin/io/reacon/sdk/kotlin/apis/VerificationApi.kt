@@ -49,7 +49,7 @@ import io.reacon.sdk.kotlin.infrastructure.ResponseType
 import io.reacon.sdk.kotlin.infrastructure.Success
 import io.reacon.sdk.kotlin.infrastructure.toMultiValue
 
-open class VerificationApi(client: Call.Factory? = null, requestTimeout: java.time.Duration = java.time.Duration.ofSeconds(30)) : ApiClient(client, requestTimeout) {
+open class VerificationApi(client: Call.Factory? = null, requestTimeout: java.time.Duration = io.reacon.sdk.kotlin.infrastructure.HttpPolicy.DEFAULT_TIMEOUT) : ApiClient(client, requestTimeout) {
     companion object {
         @JvmStatic
         val defaultBasePath: String by lazy {

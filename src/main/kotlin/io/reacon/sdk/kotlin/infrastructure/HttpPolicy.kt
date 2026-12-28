@@ -64,6 +64,12 @@ object HttpPolicy {
                     .setCoercion(CoercionInputShape.Float, CoercionAction.Fail).setCoercion(CoercionInputShape.Boolean, CoercionAction.Fail)
             }
     }
+    /** The limit when the caller set none: compared by identity, so a chosen 30 seconds stays 30. */
+    val DEFAULT_TIMEOUT: Duration = Duration.ofSeconds(30)
+    private val INSIGHTS_PATH = Regex("/v1/insights/[^/]+")
+    // A Web insights search can take about 50 seconds; every other call keeps 30.
+    internal fun operationTimeout(configured: Duration, request: Request): Duration =
+        if (configured === DEFAULT_TIMEOUT && INSIGHTS_PATH.matches(request.url.encodedPath)) Duration.ofSeconds(90) else configured
     fun timeoutMillis(duration: Duration): Long {
         require(!duration.isZero && !duration.isNegative) { "A positive request timeout is required" }
         val millis = try { duration.toMillis() } catch (error: ArithmeticException) { throw IllegalArgumentException("Request timeout is too large", error) }
@@ -99,7 +105,7 @@ object HttpPolicy {
         else -> RequestTransportException(error)
     }
     fun execute(factory: Call.Factory, request: Request, options: RequestOptions, fallback: Duration): HttpSnapshot {
-        val millis = timeoutMillis(options.timeout ?: fallback)
+        val millis = timeoutMillis(options.timeout ?: operationTimeout(fallback, request))
         if (options.cancellation?.isCancelled == true) throw cancelled()
         val call = factory.newCall(request); call.timeout().timeout(millis, TimeUnit.MILLISECONDS)
         val registration = options.cancellation?.register { call.cancel() }
@@ -109,7 +115,7 @@ object HttpPolicy {
         finally { registration?.close() }
     }
     suspend fun executeAsync(factory: Call.Factory, request: Request, options: RequestOptions, fallback: Duration): HttpSnapshot {
-        val millis = timeoutMillis(options.timeout ?: fallback)
+        val millis = timeoutMillis(options.timeout ?: operationTimeout(fallback, request))
         currentCoroutineContext().ensureActive()
         if (options.cancellation?.isCancelled == true) throw cancelled()
         // withTimeoutOrNull handles only its own timeout; an outer timeout/cancel propagates unchanged.
