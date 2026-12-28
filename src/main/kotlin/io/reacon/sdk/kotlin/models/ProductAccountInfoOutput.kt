@@ -34,6 +34,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param name 
  * @param plan 
  * @param type 
+ * @param creditsAvailableExact Credits left in halves of a credit; creditsAvailable rounds it down.
  */
 
 
@@ -59,15 +60,20 @@ data class ProductAccountInfoOutput (
     @get:JsonProperty("type")
     val type: kotlin.String,
 
+    /* Credits left in halves of a credit; creditsAvailable rounds it down. */
+    @param:JsonProperty("creditsAvailableExact")
+    @get:JsonProperty("creditsAvailableExact")
+    val creditsAvailableExact: java.math.BigDecimal? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("creditsAvailable", "id", "name", "plan", "type"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("creditsAvailable", "id", "name", "plan", "type", if (creditsAvailableExact != null) "creditsAvailableExact" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("creditsAvailable", "id", "name", "plan", "type")
+    override val reaconKnownFields: Set<String> get() = setOf("creditsAvailable", "id", "name", "plan", "type", "creditsAvailableExact")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("creditsAvailable", "id", "name", "plan", "type")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (plan == null) "plan" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (plan == null) "plan" else null, if (creditsAvailableExact == null) "creditsAvailableExact" else null)
 
 
 
