@@ -23,6 +23,7 @@
 
 package io.reacon.sdk.kotlin.models
 
+import io.reacon.sdk.kotlin.models.InsightAccounts
 import io.reacon.sdk.kotlin.models.InsightMention
 import io.reacon.sdk.kotlin.models.InsightPlatformScan
 
@@ -35,6 +36,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param mentions 
  * @param platforms 
  * @param platformScan 
+ * @param accounts 
  */
 
 
@@ -56,17 +58,21 @@ data class InsightsResponse (
     @get:JsonProperty("platformScan")
     val platformScan: InsightPlatformScan,
 
+    @param:JsonProperty("accounts")
+    @get:JsonProperty("accounts")
+    val accounts: InsightAccounts? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("email", "mentions", "platforms", "platformScan"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("email", "mentions", "platforms", "platformScan", if (accounts != null) "accounts" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("email", "mentions", "platforms", "platformScan")
+    override val reaconKnownFields: Set<String> get() = setOf("email", "mentions", "platforms", "platformScan", "accounts")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("email", "mentions", "platforms", "platformScan")
-    override fun reaconNullFields(): Set<String> = setOfNotNull()
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (accounts == null) "accounts" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

@@ -121,6 +121,7 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/HubSpotConfigurationOptionsResponseO
 src/main/kotlin/io/reacon/sdk/kotlin/models/HubSpotConfigurationOptionsResponseOptionsOwnersInner.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/HubSpotConfigurationOptionsResponseOptionsPipelinesInner.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/InsightAccounts.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightAddress.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightAddressEntry.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightAttribute.kt
@@ -128,6 +129,7 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/InsightErrorEvent.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightEvidence.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightFinalEvent.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightGeo.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/InsightIconCrop.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightIdentifier.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightJurisdiction.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightMention.kt
@@ -137,7 +139,9 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/InsightMentionInsightEvent.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightOffice.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightOrganization.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightPhone.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/InsightPlatformAccount.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightPlatformDetectedEvent.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/InsightPlatformGroup.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightPlatformProgressEvent.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightPlatformScan.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/InsightPlatformScanEvent.kt
