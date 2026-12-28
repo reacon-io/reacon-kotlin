@@ -23,6 +23,8 @@
 
 package io.reacon.sdk.kotlin.models
 
+import io.reacon.sdk.kotlin.models.InsightPlatformAccount
+import io.reacon.sdk.kotlin.models.InsightPlatformGroup
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
@@ -32,6 +34,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param email 
  * @param kind Known values: platform_detected. Clients preserve future values.
  * @param platform 
+ * @param account 
+ * @param group 
  */
 
 
@@ -50,17 +54,25 @@ data class InsightPlatformDetectedEvent (
     @get:JsonProperty("platform")
     val platform: kotlin.String,
 
+    @param:JsonProperty("account")
+    @get:JsonProperty("account")
+    val account: InsightPlatformAccount? = null,
+
+    @param:JsonProperty("group")
+    @get:JsonProperty("group")
+    val group: InsightPlatformGroup? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("email", "kind", "platform"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("email", "kind", "platform", if (account != null) "account" else null, if (group != null) "group" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("email", "kind", "platform")
+    override val reaconKnownFields: Set<String> get() = setOf("email", "kind", "platform", "account", "group")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("email", "kind", "platform")
-    override fun reaconNullFields(): Set<String> = setOfNotNull()
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (account == null) "account" else null, if (group == null) "group" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties
