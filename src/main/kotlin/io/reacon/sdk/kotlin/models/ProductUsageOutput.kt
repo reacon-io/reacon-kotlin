@@ -33,6 +33,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param creditsUsed 
  * @param nextExpiration 
  * @param requests 
+ * @param creditsAvailableExact Credits left in halves of a credit; creditsAvailable rounds it down.
+ * @param creditsUsedExact Credits used in halves of a credit; creditsUsed rounds it up.
  */
 
 
@@ -54,15 +56,25 @@ data class ProductUsageOutput (
     @get:JsonProperty("requests")
     val requests: kotlin.Int,
 
+    /* Credits left in halves of a credit; creditsAvailable rounds it down. */
+    @param:JsonProperty("creditsAvailableExact")
+    @get:JsonProperty("creditsAvailableExact")
+    val creditsAvailableExact: java.math.BigDecimal? = null,
+
+    /* Credits used in halves of a credit; creditsUsed rounds it up. */
+    @param:JsonProperty("creditsUsedExact")
+    @get:JsonProperty("creditsUsedExact")
+    val creditsUsedExact: java.math.BigDecimal? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("creditsAvailable", "creditsUsed", "nextExpiration", "requests"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("creditsAvailable", "creditsUsed", "nextExpiration", "requests", if (creditsAvailableExact != null) "creditsAvailableExact" else null, if (creditsUsedExact != null) "creditsUsedExact" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("creditsAvailable", "creditsUsed", "nextExpiration", "requests")
+    override val reaconKnownFields: Set<String> get() = setOf("creditsAvailable", "creditsUsed", "nextExpiration", "requests", "creditsAvailableExact", "creditsUsedExact")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("creditsAvailable", "creditsUsed", "nextExpiration", "requests")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (nextExpiration == null) "nextExpiration" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (nextExpiration == null) "nextExpiration" else null, if (creditsAvailableExact == null) "creditsAvailableExact" else null, if (creditsUsedExact == null) "creditsUsedExact" else null)
 
 
 
