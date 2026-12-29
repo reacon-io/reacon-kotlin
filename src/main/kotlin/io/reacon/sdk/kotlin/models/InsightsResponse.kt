@@ -37,6 +37,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param platforms 
  * @param platformScan 
  * @param accounts 
+ * @param fetchedAt Since when your team has this result (UTC). Present only when you ask again for an email your team already has.
  */
 
 
@@ -62,17 +63,22 @@ data class InsightsResponse (
     @get:JsonProperty("accounts")
     val accounts: InsightAccounts? = null,
 
+    /* Since when your team has this result (UTC). Present only when you ask again for an email your team already has. */
+    @param:JsonProperty("fetchedAt")
+    @get:JsonProperty("fetchedAt")
+    val fetchedAt: kotlin.String? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("email", "mentions", "platforms", "platformScan", if (accounts != null) "accounts" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("email", "mentions", "platforms", "platformScan", if (accounts != null) "accounts" else null, if (fetchedAt != null) "fetchedAt" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("email", "mentions", "platforms", "platformScan", "accounts")
+    override val reaconKnownFields: Set<String> get() = setOf("email", "mentions", "platforms", "platformScan", "accounts", "fetchedAt")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("email", "mentions", "platforms", "platformScan")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (accounts == null) "accounts" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (accounts == null) "accounts" else null, if (fetchedAt == null) "fetchedAt" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties
