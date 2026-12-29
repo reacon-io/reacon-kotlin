@@ -35,6 +35,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param company 
  * @param companyAddresses 
  * @param companyFoundedOn 
+ * @param companyId A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.
  * @param companyIndustry 
  * @param companyLinkedin 
  * @param companyLocation 
@@ -69,6 +70,11 @@ data class UpdateLeadRequest (
     @param:JsonProperty("company_founded_on")
     @get:JsonProperty("company_founded_on")
     val companyFoundedOn: kotlin.String? = null,
+
+    /* A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID. */
+    @param:JsonProperty("company_id")
+    @get:JsonProperty("company_id")
+    val companyId: java.util.UUID? = null,
 
     @param:JsonProperty("company_industry")
     @get:JsonProperty("company_industry")
@@ -143,14 +149,14 @@ data class UpdateLeadRequest (
     val tags: kotlin.collections.List<kotlin.String>? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull(if (company != null) "company" else null, if (companyAddresses != null) "company_addresses" else null, if (companyFoundedOn != null) "company_founded_on" else null, if (companyIndustry != null) "company_industry" else null, if (companyLinkedin != null) "company_linkedin" else null, if (companyLocation != null) "company_location" else null, if (companyName != null) "company_name" else null, if (companyNumberOfEmployees != null) "company_number_of_employees" else null, if (companyStock != null) "company_stock" else null, if (companyTwitter != null) "company_twitter" else null, if (companyType != null) "company_type" else null, if (companyWebsite != null) "company_website" else null, if (person != null) "person" else null, if (personFirstName != null) "person_first_name" else null, if (personLastName != null) "person_last_name" else null, if (personLeadLocation != null) "person_lead_location" else null, if (personLinkedin != null) "person_linkedin" else null, if (personPhoneNumber != null) "person_phone_number" else null, if (personPosition != null) "person_position" else null, if (personTwitter != null) "person_twitter" else null, if (tags != null) "tags" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull(if (company != null) "company" else null, if (companyAddresses != null) "company_addresses" else null, if (companyFoundedOn != null) "company_founded_on" else null, if (companyId != null) "company_id" else null, if (companyIndustry != null) "company_industry" else null, if (companyLinkedin != null) "company_linkedin" else null, if (companyLocation != null) "company_location" else null, if (companyName != null) "company_name" else null, if (companyNumberOfEmployees != null) "company_number_of_employees" else null, if (companyStock != null) "company_stock" else null, if (companyTwitter != null) "company_twitter" else null, if (companyType != null) "company_type" else null, if (companyWebsite != null) "company_website" else null, if (person != null) "person" else null, if (personFirstName != null) "person_first_name" else null, if (personLastName != null) "person_last_name" else null, if (personLeadLocation != null) "person_lead_location" else null, if (personLinkedin != null) "person_linkedin" else null, if (personPhoneNumber != null) "person_phone_number" else null, if (personPosition != null) "person_position" else null, if (personTwitter != null) "person_twitter" else null, if (tags != null) "tags" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("company", "company_addresses", "company_founded_on", "company_industry", "company_linkedin", "company_location", "company_name", "company_number_of_employees", "company_stock", "company_twitter", "company_type", "company_website", "person", "person_first_name", "person_last_name", "person_lead_location", "person_linkedin", "person_phone_number", "person_position", "person_twitter", "tags")
+    override val reaconKnownFields: Set<String> get() = setOf("company", "company_addresses", "company_founded_on", "company_id", "company_industry", "company_linkedin", "company_location", "company_name", "company_number_of_employees", "company_stock", "company_twitter", "company_type", "company_website", "person", "person_first_name", "person_last_name", "person_lead_location", "person_linkedin", "person_phone_number", "person_position", "person_twitter", "tags")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf()
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (company == null) "company" else null, if (companyAddresses == null) "company_addresses" else null, if (companyFoundedOn == null) "company_founded_on" else null, if (companyIndustry == null) "company_industry" else null, if (companyLinkedin == null) "company_linkedin" else null, if (companyLocation == null) "company_location" else null, if (companyName == null) "company_name" else null, if (companyNumberOfEmployees == null) "company_number_of_employees" else null, if (companyStock == null) "company_stock" else null, if (companyTwitter == null) "company_twitter" else null, if (companyType == null) "company_type" else null, if (companyWebsite == null) "company_website" else null, if (person == null) "person" else null, if (personFirstName == null) "person_first_name" else null, if (personLastName == null) "person_last_name" else null, if (personLeadLocation == null) "person_lead_location" else null, if (personLinkedin == null) "person_linkedin" else null, if (personPhoneNumber == null) "person_phone_number" else null, if (personPosition == null) "person_position" else null, if (personTwitter == null) "person_twitter" else null, if (tags == null) "tags" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (company == null) "company" else null, if (companyAddresses == null) "company_addresses" else null, if (companyFoundedOn == null) "company_founded_on" else null, if (companyId == null) "company_id" else null, if (companyIndustry == null) "company_industry" else null, if (companyLinkedin == null) "company_linkedin" else null, if (companyLocation == null) "company_location" else null, if (companyName == null) "company_name" else null, if (companyNumberOfEmployees == null) "company_number_of_employees" else null, if (companyStock == null) "company_stock" else null, if (companyTwitter == null) "company_twitter" else null, if (companyType == null) "company_type" else null, if (companyWebsite == null) "company_website" else null, if (person == null) "person" else null, if (personFirstName == null) "person_first_name" else null, if (personLastName == null) "person_last_name" else null, if (personLeadLocation == null) "person_lead_location" else null, if (personLinkedin == null) "person_linkedin" else null, if (personPhoneNumber == null) "person_phone_number" else null, if (personPosition == null) "person_position" else null, if (personTwitter == null) "person_twitter" else null, if (tags == null) "tags" else null)
 
 
 

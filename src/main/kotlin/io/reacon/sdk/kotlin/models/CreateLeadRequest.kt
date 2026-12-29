@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param email 
  * @param company 
+ * @param companyId A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.
  * @param person 
  * @param tags 
  */
@@ -48,6 +49,11 @@ data class CreateLeadRequest (
     @get:JsonProperty("company")
     val company: CreateLeadRequestCompany? = null,
 
+    /* A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID. */
+    @param:JsonProperty("company_id")
+    @get:JsonProperty("company_id")
+    val companyId: java.util.UUID? = null,
+
     @param:JsonProperty("person")
     @get:JsonProperty("person")
     val person: CreateLeadRequestPerson? = null,
@@ -57,14 +63,14 @@ data class CreateLeadRequest (
     val tags: kotlin.collections.List<kotlin.String>? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("email", if (company != null) "company" else null, if (person != null) "person" else null, if (tags != null) "tags" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("email", if (company != null) "company" else null, if (companyId != null) "company_id" else null, if (person != null) "person" else null, if (tags != null) "tags" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("email", "company", "person", "tags")
+    override val reaconKnownFields: Set<String> get() = setOf("email", "company", "company_id", "person", "tags")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("email")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (company == null) "company" else null, if (person == null) "person" else null, if (tags == null) "tags" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (company == null) "company" else null, if (companyId == null) "company_id" else null, if (person == null) "person" else null, if (tags == null) "tags" else null)
 
 
 

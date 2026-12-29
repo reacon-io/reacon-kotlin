@@ -522,6 +522,7 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/ProductConnectedAppPushInput.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/ProductConnectedAppPushOutput.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/ProductConnectedAppsExecution.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/ProductConnectedAppsOutput.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/ProductCreatedLead.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/ProductCustomAttribute.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/ProductCustomAttributeCreateExecution.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/ProductCustomAttributeCreateInput.kt

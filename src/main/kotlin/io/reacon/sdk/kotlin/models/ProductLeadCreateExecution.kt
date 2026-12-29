@@ -23,7 +23,7 @@
 
 package io.reacon.sdk.kotlin.models
 
-import io.reacon.sdk.kotlin.models.ProductLeadWithAttributes
+import io.reacon.sdk.kotlin.models.ProductCreatedLead
 
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
@@ -46,7 +46,7 @@ data class ProductLeadCreateExecution (
 
     @param:JsonProperty(value = "output", required = true)
     @get:JsonProperty("output")
-    val output: ProductLeadWithAttributes,
+    val output: ProductCreatedLead,
 
     @param:JsonProperty(value = "replay", required = true)
     @get:JsonProperty("replay")
