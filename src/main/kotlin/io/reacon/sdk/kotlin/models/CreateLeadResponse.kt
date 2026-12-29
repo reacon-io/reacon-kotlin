@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * 
  *
  * @param lead 
+ * @param created false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.
  */
 
 
@@ -40,15 +41,20 @@ data class CreateLeadResponse (
     @get:JsonProperty("lead")
     val lead: CreateLeadResponseLead,
 
+    /* false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved. */
+    @param:JsonProperty("created")
+    @get:JsonProperty("created")
+    val created: kotlin.Boolean? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("lead"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("lead", if (created != null) "created" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("lead")
+    override val reaconKnownFields: Set<String> get() = setOf("lead", "created")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("lead")
-    override fun reaconNullFields(): Set<String> = setOfNotNull()
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (created == null) "created" else null)
 
 
 

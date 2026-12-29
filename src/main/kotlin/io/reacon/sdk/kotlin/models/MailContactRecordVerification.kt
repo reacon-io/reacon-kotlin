@@ -27,7 +27,7 @@ package io.reacon.sdk.kotlin.models
 import com.fasterxml.jackson.annotation.JsonProperty
 
 /**
- * 
+ * Our newest check result, if the team paid for one of this address in any month; otherwise only the status the team brought itself.
  *
  * @param lastVerifiedAt 
  * @param status 
