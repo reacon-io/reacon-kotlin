@@ -24,6 +24,7 @@
 package io.reacon.sdk.kotlin.models
 
 import io.reacon.sdk.kotlin.models.DomainCompanyContextCompany
+import io.reacon.sdk.kotlin.models.InsightAccounts
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
@@ -32,6 +33,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param company 
  * @param domain 
+ * @param accounts 
  */
 
 
@@ -45,17 +47,21 @@ data class DomainCompanyContext (
     @get:JsonProperty("domain")
     val domain: kotlin.String,
 
+    @param:JsonProperty("accounts")
+    @get:JsonProperty("accounts")
+    val accounts: InsightAccounts? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("company", "domain"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("company", "domain", if (accounts != null) "accounts" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("company", "domain")
+    override val reaconKnownFields: Set<String> get() = setOf("company", "domain", "accounts")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("company", "domain")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (company == null) "company" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (company == null) "company" else null, if (accounts == null) "accounts" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

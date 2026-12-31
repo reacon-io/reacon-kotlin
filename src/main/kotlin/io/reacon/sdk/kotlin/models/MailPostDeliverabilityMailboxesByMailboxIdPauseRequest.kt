@@ -29,12 +29,13 @@ import com.fasterxml.jackson.annotation.JsonProperty
 /**
  * 
  *
- * @param reason 
+ * @param reason Additional server validation applies; this structural schema does not express every contextual or cross-field rule.
  */
 
 
 data class MailPostDeliverabilityMailboxesByMailboxIdPauseRequest (
 
+    /* Additional server validation applies; this structural schema does not express every contextual or cross-field rule. */
     @param:JsonProperty("reason")
     @get:JsonProperty("reason")
     val reason: kotlin.String? = null,

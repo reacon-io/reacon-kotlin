@@ -161,7 +161,7 @@ open class DomainsApi(client: Call.Factory? = null, requestTimeout: java.time.Du
     /**
      * GET /v1/domains/{domain}/company-context
      * Get company context for a domain
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * @param domain 
      * @return DomainCompanyContext
      * @throws IllegalStateException If the request is not correctly configured
@@ -212,7 +212,7 @@ open class DomainsApi(client: Call.Factory? = null, requestTimeout: java.time.Du
     /**
      * GET /v1/domains/{domain}/company-context
      * Get company context for a domain
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * @param domain 
      * @return ApiResponse<DomainCompanyContext?>
      * @throws IllegalStateException If the request is not correctly configured
