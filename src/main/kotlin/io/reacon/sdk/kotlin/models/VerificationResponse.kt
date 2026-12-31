@@ -34,6 +34,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param result 
  * @param stages 
  * @param updatedAt 
+ * @param message 
+ * @param nextRetryAt When the mail server is asked again, if it said \"later\".
+ * @param retryAfterSeconds Seconds to wait before sending the request again; the same as the Retry-After header.
+ * @param state Only while the check is not finished: queued or processing. Clients preserve future values.
  */
 
 
@@ -51,17 +55,36 @@ data class VerificationResponse (
     @get:JsonProperty("updatedAt")
     val updatedAt: kotlin.String,
 
+    @param:JsonProperty("message")
+    @get:JsonProperty("message")
+    val message: kotlin.String? = null,
+
+    /* When the mail server is asked again, if it said \"later\". */
+    @param:JsonProperty("nextRetryAt")
+    @get:JsonProperty("nextRetryAt")
+    val nextRetryAt: kotlin.String? = null,
+
+    /* Seconds to wait before sending the request again; the same as the Retry-After header. */
+    @param:JsonProperty("retryAfterSeconds")
+    @get:JsonProperty("retryAfterSeconds")
+    val retryAfterSeconds: kotlin.Int? = null,
+
+    /* Only while the check is not finished: queued or processing. Clients preserve future values. */
+    @param:JsonProperty("state")
+    @get:JsonProperty("state")
+    val state: kotlin.String? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("result", "stages", "updatedAt"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("result", "stages", "updatedAt", if (message != null) "message" else null, if (nextRetryAt != null) "nextRetryAt" else null, if (retryAfterSeconds != null) "retryAfterSeconds" else null, if (state != null) "state" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("result", "stages", "updatedAt")
+    override val reaconKnownFields: Set<String> get() = setOf("result", "stages", "updatedAt", "message", "nextRetryAt", "retryAfterSeconds", "state")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("result", "stages", "updatedAt")
-    override fun reaconNullFields(): Set<String> = setOfNotNull()
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (message == null) "message" else null, if (nextRetryAt == null) "nextRetryAt" else null, if (retryAfterSeconds == null) "retryAfterSeconds" else null, if (state == null) "state" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

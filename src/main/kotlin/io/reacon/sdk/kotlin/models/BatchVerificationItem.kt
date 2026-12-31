@@ -24,17 +24,19 @@
 package io.reacon.sdk.kotlin.models
 
 import io.reacon.sdk.kotlin.models.BatchVerificationError
+import io.reacon.sdk.kotlin.models.VerificationPending
 import io.reacon.sdk.kotlin.models.VerificationResult
 import io.reacon.sdk.kotlin.models.VerificationStage
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
 /**
- * Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+ * Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
  *
  * @param email 
  * @param stages 
  * @param error 
+ * @param pending 
  * @param result 
  */
 
@@ -53,21 +55,25 @@ data class BatchVerificationItem (
     @get:JsonProperty("error")
     val error: BatchVerificationError? = null,
 
+    @param:JsonProperty("pending")
+    @get:JsonProperty("pending")
+    val pending: VerificationPending? = null,
+
     @param:JsonProperty("result")
     @get:JsonProperty("result")
     val result: VerificationResult? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("email", "stages", if (error != null) "error" else null, if (result != null) "result" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("email", "stages", if (error != null) "error" else null, if (pending != null) "pending" else null, if (result != null) "result" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("email", "stages", "error", "result")
+    override val reaconKnownFields: Set<String> get() = setOf("email", "stages", "error", "pending", "result")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("email", "stages")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (error == null) "error" else null, if (result == null) "result" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (error == null) "error" else null, if (pending == null) "pending" else null, if (result == null) "result" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

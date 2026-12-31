@@ -34,11 +34,11 @@ import com.fasterxml.jackson.annotation.JsonProperty
 /**
  * 
  *
+ * @param checkedAt 
  * @param confidence 
  * @param email 
  * @param freshness 
  * @param status 
- * @param checkedAt 
  * @param details 
  * @param score 
  * @param sources 
@@ -49,6 +49,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
 
 
 data class IntegrationCapabilityResponseOutputNonNull (
+
+    @param:JsonProperty(value = "checkedAt", required = true)
+    @get:JsonProperty("checkedAt")
+    val checkedAt: kotlin.String,
 
     @param:JsonProperty(value = "confidence", required = true)
     @get:JsonProperty("confidence")
@@ -65,10 +69,6 @@ data class IntegrationCapabilityResponseOutputNonNull (
     @param:JsonProperty(value = "status", required = true)
     @get:JsonProperty("status")
     val status: kotlin.String,
-
-    @param:JsonProperty(value = "checkedAt", required = true)
-    @get:JsonProperty("checkedAt")
-    val checkedAt: kotlin.String,
 
     @param:JsonProperty(value = "details", required = true)
     @get:JsonProperty("details")
@@ -95,13 +95,13 @@ data class IntegrationCapabilityResponseOutputNonNull (
     val organization: kotlin.String? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("confidence", "email", "freshness", "status", "checkedAt", "details", "score", "sources", "contacts", "domain", if (organization != null) "organization" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("checkedAt", "confidence", "email", "freshness", "status", "details", "score", "sources", "contacts", "domain", if (organization != null) "organization" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("confidence", "email", "freshness", "status", "checkedAt", "details", "score", "sources", "contacts", "domain", "organization")
+    override val reaconKnownFields: Set<String> get() = setOf("checkedAt", "confidence", "email", "freshness", "status", "details", "score", "sources", "contacts", "domain", "organization")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconRequiredFields: Set<String> get() = setOf("confidence", "email", "freshness", "status", "checkedAt", "details", "score", "sources", "contacts", "domain")
+    override val reaconRequiredFields: Set<String> get() = setOf("checkedAt", "confidence", "email", "freshness", "status", "details", "score", "sources", "contacts", "domain")
     override fun reaconNullFields(): Set<String> = setOfNotNull(if (organization == null) "organization" else null)
 
 

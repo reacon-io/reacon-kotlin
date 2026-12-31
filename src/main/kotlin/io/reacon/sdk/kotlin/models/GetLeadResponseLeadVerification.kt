@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param confidenceScore 
  * @param status 
+ * @param verifiedAt 
  */
 
 
@@ -44,15 +45,19 @@ data class GetLeadResponseLeadVerification (
     @get:JsonProperty("status")
     val status: kotlin.String?,
 
+    @param:JsonProperty("verified_at")
+    @get:JsonProperty("verified_at")
+    val verifiedAt: kotlin.String? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("confidence_score", "status"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("confidence_score", "status", if (verifiedAt != null) "verified_at" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("confidence_score", "status")
+    override val reaconKnownFields: Set<String> get() = setOf("confidence_score", "status", "verified_at")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("confidence_score", "status")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (confidenceScore == null) "confidence_score" else null, if (status == null) "status" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (confidenceScore == null) "confidence_score" else null, if (status == null) "status" else null, if (verifiedAt == null) "verified_at" else null)
 
 
 

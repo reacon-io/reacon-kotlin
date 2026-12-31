@@ -24,6 +24,7 @@
 package io.reacon.sdk.kotlin.models
 
 import io.reacon.sdk.kotlin.models.ApiValidationIssue
+import io.reacon.sdk.kotlin.models.LastClearResult
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
@@ -34,9 +35,11 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param code 
  * @param details 
  * @param issues 
+ * @param lastClear 
  * @param message 
  * @param remainingCredits 
  * @param requestId 
+ * @param retryAfterSeconds Seconds to wait before sending the request again; the same as the Retry-After header.
  * @param statusCode 
  * @param updatedAt 
  */
@@ -60,6 +63,10 @@ data class ApiError (
     @get:JsonProperty("issues")
     val issues: kotlin.collections.List<ApiValidationIssue>? = null,
 
+    @param:JsonProperty("lastClear")
+    @get:JsonProperty("lastClear")
+    val lastClear: LastClearResult? = null,
+
     @param:JsonProperty("message")
     @get:JsonProperty("message")
     val message: kotlin.String? = null,
@@ -72,6 +79,11 @@ data class ApiError (
     @get:JsonProperty("requestId")
     val requestId: kotlin.String? = null,
 
+    /* Seconds to wait before sending the request again; the same as the Retry-After header. */
+    @param:JsonProperty("retryAfterSeconds")
+    @get:JsonProperty("retryAfterSeconds")
+    val retryAfterSeconds: kotlin.Int? = null,
+
     @param:JsonProperty("statusCode")
     @get:JsonProperty("statusCode")
     val statusCode: kotlin.Int? = null,
@@ -81,16 +93,16 @@ data class ApiError (
     val updatedAt: kotlin.String? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("error", if (code != null) "code" else null, if (details != null) "details" else null, if (issues != null) "issues" else null, if (message != null) "message" else null, if (remainingCredits != null) "remainingCredits" else null, if (requestId != null) "requestId" else null, if (statusCode != null) "statusCode" else null, if (updatedAt != null) "updatedAt" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("error", if (code != null) "code" else null, if (details != null) "details" else null, if (issues != null) "issues" else null, if (lastClear != null) "lastClear" else null, if (message != null) "message" else null, if (remainingCredits != null) "remainingCredits" else null, if (requestId != null) "requestId" else null, if (retryAfterSeconds != null) "retryAfterSeconds" else null, if (statusCode != null) "statusCode" else null, if (updatedAt != null) "updatedAt" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("error", "code", "details", "issues", "message", "remainingCredits", "requestId", "statusCode", "updatedAt")
+    override val reaconKnownFields: Set<String> get() = setOf("error", "code", "details", "issues", "lastClear", "message", "remainingCredits", "requestId", "retryAfterSeconds", "statusCode", "updatedAt")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("error")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (code == null) "code" else null, if (details == null) "details" else null, if (issues == null) "issues" else null, if (message == null) "message" else null, if (remainingCredits == null) "remainingCredits" else null, if (requestId == null) "requestId" else null, if (statusCode == null) "statusCode" else null, if (updatedAt == null) "updatedAt" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (code == null) "code" else null, if (details == null) "details" else null, if (issues == null) "issues" else null, if (lastClear == null) "lastClear" else null, if (message == null) "message" else null, if (remainingCredits == null) "remainingCredits" else null, if (requestId == null) "requestId" else null, if (retryAfterSeconds == null) "retryAfterSeconds" else null, if (statusCode == null) "statusCode" else null, if (updatedAt == null) "updatedAt" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

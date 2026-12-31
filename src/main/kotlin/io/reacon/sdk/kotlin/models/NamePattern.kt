@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param pattern 
  * @param score 
+ * @param seen 
  */
 
 
@@ -44,17 +45,21 @@ data class NamePattern (
     @get:JsonProperty("score")
     val score: java.math.BigDecimal,
 
+    @param:JsonProperty("seen")
+    @get:JsonProperty("seen")
+    val seen: kotlin.Int? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("pattern", "score"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("pattern", "score", if (seen != null) "seen" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("pattern", "score")
+    override val reaconKnownFields: Set<String> get() = setOf("pattern", "score", "seen")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("pattern", "score")
-    override fun reaconNullFields(): Set<String> = setOfNotNull()
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (seen == null) "seen" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

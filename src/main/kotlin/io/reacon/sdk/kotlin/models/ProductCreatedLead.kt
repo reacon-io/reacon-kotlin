@@ -42,6 +42,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param verificationStatus 
  * @param created false when the team already had a lead with this email. That lead is returned unchanged and the submitted details are not saved.
  * @param message Only when created is false: what happened, in words.
+ * @param verificationCheckedAt The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
  */
 
 
@@ -101,15 +102,20 @@ data class ProductCreatedLead (
     @get:JsonProperty("message")
     val message: kotlin.String? = null,
 
+    /* The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days. */
+    @param:JsonProperty("verificationCheckedAt")
+    @get:JsonProperty("verificationCheckedAt")
+    val verificationCheckedAt: kotlin.String? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("attributes", "company", "createdAt", "email", "firstName", "id", "lastName", "position", "tags", "updatedAt", "verificationStatus", if (created != null) "created" else null, if (message != null) "message" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("attributes", "company", "createdAt", "email", "firstName", "id", "lastName", "position", "tags", "updatedAt", "verificationStatus", if (created != null) "created" else null, if (message != null) "message" else null, if (verificationCheckedAt != null) "verificationCheckedAt" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("attributes", "company", "createdAt", "email", "firstName", "id", "lastName", "position", "tags", "updatedAt", "verificationStatus", "created", "message")
+    override val reaconKnownFields: Set<String> get() = setOf("attributes", "company", "createdAt", "email", "firstName", "id", "lastName", "position", "tags", "updatedAt", "verificationStatus", "created", "message", "verificationCheckedAt")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("attributes", "company", "createdAt", "email", "firstName", "id", "lastName", "position", "tags", "updatedAt", "verificationStatus")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (company == null) "company" else null, if (firstName == null) "firstName" else null, if (lastName == null) "lastName" else null, if (position == null) "position" else null, if (tags == null) "tags" else null, if (verificationStatus == null) "verificationStatus" else null, if (created == null) "created" else null, if (message == null) "message" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (company == null) "company" else null, if (firstName == null) "firstName" else null, if (lastName == null) "lastName" else null, if (position == null) "position" else null, if (tags == null) "tags" else null, if (verificationStatus == null) "verificationStatus" else null, if (created == null) "created" else null, if (message == null) "message" else null, if (verificationCheckedAt == null) "verificationCheckedAt" else null)
 
 
 
