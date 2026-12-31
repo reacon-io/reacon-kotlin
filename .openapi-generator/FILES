@@ -175,6 +175,7 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/IntegrationProviderList.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/IntegrationProviderListProvidersInner.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/IntegrationProviderListProvidersInnerConnectability.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/IntegrationProviderListProvidersInnerReadiness.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/LastClearResult.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/LeadExportInner.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/LeadExportInnerCompany.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/LeadExportInnerPerson.kt
@@ -675,6 +676,7 @@ src/main/kotlin/io/reacon/sdk/kotlin/models/UpdateLeadResponse.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/UpdateLeadResponseLead.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/UpdateSheetWorkflowStateRequest.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/VerificationFinal.kt
+src/main/kotlin/io/reacon/sdk/kotlin/models/VerificationPending.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/VerificationProgress.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/VerificationResponse.kt
 src/main/kotlin/io/reacon/sdk/kotlin/models/VerificationResult.kt

@@ -44,6 +44,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param lastName 
  * @param linkedin 
  * @param position 
+ * @param statusCheckedAt 
  * @param updatedAt 
  */
 
@@ -111,19 +112,23 @@ data class EmailRevealResponseProfile (
     @get:JsonProperty("position")
     val position: kotlin.String? = null,
 
+    @param:JsonProperty("status_checked_at")
+    @get:JsonProperty("status_checked_at")
+    val statusCheckedAt: kotlin.String? = null,
+
     @param:JsonProperty("updated_at")
     @get:JsonProperty("updated_at")
     val updatedAt: kotlin.String? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("domain", "email", "first_seen", "id", "last_seen", "score", "status", if (activeSources != null) "active_sources" else null, if (category != null) "category" else null, if (createdAt != null) "created_at" else null, if (firstName != null) "first_name" else null, if (fullName != null) "full_name" else null, if (lastName != null) "last_name" else null, if (linkedin != null) "linkedin" else null, if (position != null) "position" else null, if (updatedAt != null) "updated_at" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("domain", "email", "first_seen", "id", "last_seen", "score", "status", if (activeSources != null) "active_sources" else null, if (category != null) "category" else null, if (createdAt != null) "created_at" else null, if (firstName != null) "first_name" else null, if (fullName != null) "full_name" else null, if (lastName != null) "last_name" else null, if (linkedin != null) "linkedin" else null, if (position != null) "position" else null, if (statusCheckedAt != null) "status_checked_at" else null, if (updatedAt != null) "updated_at" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("domain", "email", "first_seen", "id", "last_seen", "score", "status", "active_sources", "category", "created_at", "first_name", "full_name", "last_name", "linkedin", "position", "updated_at")
+    override val reaconKnownFields: Set<String> get() = setOf("domain", "email", "first_seen", "id", "last_seen", "score", "status", "active_sources", "category", "created_at", "first_name", "full_name", "last_name", "linkedin", "position", "status_checked_at", "updated_at")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("domain", "email", "first_seen", "id", "last_seen", "score", "status")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (activeSources == null) "active_sources" else null, if (category == null) "category" else null, if (createdAt == null) "created_at" else null, if (firstName == null) "first_name" else null, if (fullName == null) "full_name" else null, if (lastName == null) "last_name" else null, if (linkedin == null) "linkedin" else null, if (position == null) "position" else null, if (updatedAt == null) "updated_at" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (activeSources == null) "active_sources" else null, if (category == null) "category" else null, if (createdAt == null) "created_at" else null, if (firstName == null) "first_name" else null, if (fullName == null) "full_name" else null, if (lastName == null) "last_name" else null, if (linkedin == null) "linkedin" else null, if (position == null) "position" else null, if (statusCheckedAt == null) "status_checked_at" else null, if (updatedAt == null) "updated_at" else null)
 
 
 

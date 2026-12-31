@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param email 
  * @param freshness 
  * @param status 
+ * @param checkedAt The day of the check behind the status, as midnight UTC. Missing when it is not known.
  */
 
 
@@ -54,17 +55,22 @@ data class CapabilityEmailFound (
     @get:JsonProperty("status")
     val status: kotlin.String,
 
+    /* The day of the check behind the status, as midnight UTC. Missing when it is not known. */
+    @param:JsonProperty("checkedAt")
+    @get:JsonProperty("checkedAt")
+    val checkedAt: kotlin.String? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("confidence", "email", "freshness", "status"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("confidence", "email", "freshness", "status", if (checkedAt != null) "checkedAt" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("confidence", "email", "freshness", "status")
+    override val reaconKnownFields: Set<String> get() = setOf("confidence", "email", "freshness", "status", "checkedAt")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("confidence", "email", "freshness", "status")
-    override fun reaconNullFields(): Set<String> = setOfNotNull()
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (checkedAt == null) "checkedAt" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

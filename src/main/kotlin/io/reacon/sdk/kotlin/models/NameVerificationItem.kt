@@ -31,8 +31,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param id 
  * @param updatedAt 
- * @param verdict Known values: deliverable, undeliverable. Clients preserve future values.
- * @param error 
+ * @param verdict Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.
+ * @param checkedAt 
+ * @param email 
+ * @param error No longer sent: verdict unknown says that an address could not be checked.
  */
 
 
@@ -46,26 +48,36 @@ data class NameVerificationItem (
     @get:JsonProperty("updatedAt")
     val updatedAt: kotlin.String,
 
-    /* Known values: deliverable, undeliverable. Clients preserve future values. */
+    /* Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values. */
     @param:JsonProperty(value = "verdict", required = true)
     @get:JsonProperty("verdict")
     val verdict: kotlin.String,
 
+    @param:JsonProperty("checkedAt")
+    @get:JsonProperty("checkedAt")
+    val checkedAt: kotlin.String? = null,
+
+    @param:JsonProperty("email")
+    @get:JsonProperty("email")
+    val email: kotlin.String? = null,
+
+    /* No longer sent: verdict unknown says that an address could not be checked. */
     @param:JsonProperty("error")
     @get:JsonProperty("error")
+    @Deprecated(message = "This property is deprecated.")
     val error: kotlin.String? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("id", "updatedAt", "verdict", if (error != null) "error" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("id", "updatedAt", "verdict", if (checkedAt != null) "checkedAt" else null, if (email != null) "email" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("id", "updatedAt", "verdict", "error")
+    override val reaconKnownFields: Set<String> get() = setOf("id", "updatedAt", "verdict", "checkedAt", "email")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("id", "updatedAt", "verdict")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (error == null) "error" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (checkedAt == null) "checkedAt" else null, if (email == null) "email" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

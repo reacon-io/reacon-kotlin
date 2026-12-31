@@ -39,6 +39,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param phone 
  * @param position 
  * @param verificationStatus 
+ * @param verificationCheckedAt The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
  */
 
 
@@ -84,15 +85,20 @@ data class ProductPerson (
     @get:JsonProperty("verificationStatus")
     val verificationStatus: kotlin.String?,
 
+    /* The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days. */
+    @param:JsonProperty("verificationCheckedAt")
+    @get:JsonProperty("verificationCheckedAt")
+    val verificationCheckedAt: kotlin.String? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("confidence", "email", "firstName", "id", "lastName", "linkedin", "location", "phone", "position", "verificationStatus"),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("confidence", "email", "firstName", "id", "lastName", "linkedin", "location", "phone", "position", "verificationStatus", if (verificationCheckedAt != null) "verificationCheckedAt" else null),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("confidence", "email", "firstName", "id", "lastName", "linkedin", "location", "phone", "position", "verificationStatus")
+    override val reaconKnownFields: Set<String> get() = setOf("confidence", "email", "firstName", "id", "lastName", "linkedin", "location", "phone", "position", "verificationStatus", "verificationCheckedAt")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("confidence", "email", "firstName", "id", "lastName", "linkedin", "location", "phone", "position", "verificationStatus")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (confidence == null) "confidence" else null, if (firstName == null) "firstName" else null, if (lastName == null) "lastName" else null, if (linkedin == null) "linkedin" else null, if (location == null) "location" else null, if (phone == null) "phone" else null, if (position == null) "position" else null, if (verificationStatus == null) "verificationStatus" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (confidence == null) "confidence" else null, if (firstName == null) "firstName" else null, if (lastName == null) "lastName" else null, if (linkedin == null) "linkedin" else null, if (location == null) "location" else null, if (phone == null) "phone" else null, if (position == null) "position" else null, if (verificationStatus == null) "verificationStatus" else null, if (verificationCheckedAt == null) "verificationCheckedAt" else null)
 
 
 

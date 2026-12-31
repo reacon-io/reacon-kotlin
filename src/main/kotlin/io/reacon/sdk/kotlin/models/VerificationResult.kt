@@ -23,6 +23,7 @@
 
 package io.reacon.sdk.kotlin.models
 
+import io.reacon.sdk.kotlin.models.LastClearResult
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
@@ -31,10 +32,14 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param acceptsAll 
  * @param catchAll 
- * @param disposable 
+ * @param disposable Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.
  * @param status Known values: deliverable, risky, undeliverable. Clients preserve future values.
+ * @param answer What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.
  * @param cached 
  * @param cachePolicy Known values: live, 1d, 1w, 1m. Clients preserve future values.
+ * @param checkedAt When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.
+ * @param disposableChecked Whether disposable was really tested. When it is false or missing, disposable says nothing.
+ * @param lastClear 
  * @param mxHost 
  * @param resolvedIp 
  * @param score 
@@ -51,6 +56,7 @@ data class VerificationResult (
     @get:JsonProperty("catchAll")
     val catchAll: kotlin.Boolean,
 
+    /* Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first. */
     @param:JsonProperty(value = "disposable", required = true)
     @get:JsonProperty("disposable")
     val disposable: kotlin.Boolean,
@@ -60,6 +66,11 @@ data class VerificationResult (
     @get:JsonProperty("status")
     val status: kotlin.String,
 
+    /* What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values. */
+    @param:JsonProperty("answer")
+    @get:JsonProperty("answer")
+    val answer: kotlin.String? = null,
+
     @param:JsonProperty("cached")
     @get:JsonProperty("cached")
     val cached: kotlin.Boolean? = null,
@@ -68,6 +79,20 @@ data class VerificationResult (
     @param:JsonProperty("cachePolicy")
     @get:JsonProperty("cachePolicy")
     val cachePolicy: kotlin.String? = null,
+
+    /* When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team. */
+    @param:JsonProperty("checkedAt")
+    @get:JsonProperty("checkedAt")
+    val checkedAt: kotlin.String? = null,
+
+    /* Whether disposable was really tested. When it is false or missing, disposable says nothing. */
+    @param:JsonProperty("disposableChecked")
+    @get:JsonProperty("disposableChecked")
+    val disposableChecked: kotlin.Boolean? = null,
+
+    @param:JsonProperty("lastClear")
+    @get:JsonProperty("lastClear")
+    val lastClear: LastClearResult? = null,
 
     @param:JsonProperty("mxHost")
     @get:JsonProperty("mxHost")
@@ -82,16 +107,16 @@ data class VerificationResult (
     val score: java.math.BigDecimal? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("acceptsAll", "catchAll", "disposable", "status", if (cached != null) "cached" else null, if (cachePolicy != null) "cachePolicy" else null, if (mxHost != null) "mxHost" else null, if (resolvedIp != null) "resolvedIp" else null, if (score != null) "score" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("acceptsAll", "catchAll", "disposable", "status", if (answer != null) "answer" else null, if (cached != null) "cached" else null, if (cachePolicy != null) "cachePolicy" else null, if (checkedAt != null) "checkedAt" else null, if (disposableChecked != null) "disposableChecked" else null, if (lastClear != null) "lastClear" else null, if (mxHost != null) "mxHost" else null, if (resolvedIp != null) "resolvedIp" else null, if (score != null) "score" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("acceptsAll", "catchAll", "disposable", "status", "cached", "cachePolicy", "mxHost", "resolvedIp", "score")
+    override val reaconKnownFields: Set<String> get() = setOf("acceptsAll", "catchAll", "disposable", "status", "answer", "cached", "cachePolicy", "checkedAt", "disposableChecked", "lastClear", "mxHost", "resolvedIp", "score")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("acceptsAll", "catchAll", "disposable", "status")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (acceptsAll == null) "acceptsAll" else null, if (cached == null) "cached" else null, if (cachePolicy == null) "cachePolicy" else null, if (mxHost == null) "mxHost" else null, if (resolvedIp == null) "resolvedIp" else null, if (score == null) "score" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (acceptsAll == null) "acceptsAll" else null, if (answer == null) "answer" else null, if (cached == null) "cached" else null, if (cachePolicy == null) "cachePolicy" else null, if (checkedAt == null) "checkedAt" else null, if (disposableChecked == null) "disposableChecked" else null, if (lastClear == null) "lastClear" else null, if (mxHost == null) "mxHost" else null, if (resolvedIp == null) "resolvedIp" else null, if (score == null) "score" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties

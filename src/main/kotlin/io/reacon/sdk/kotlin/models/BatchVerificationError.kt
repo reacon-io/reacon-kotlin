@@ -23,6 +23,7 @@
 
 package io.reacon.sdk.kotlin.models
 
+import io.reacon.sdk.kotlin.models.LastClearResult
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
@@ -32,7 +33,9 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param code 
  * @param message 
  * @param updatedAt 
+ * @param lastClear 
  * @param remainingCredits 
+ * @param retryAfterSeconds Seconds to wait before sending the request again; the same as the Retry-After header.
  */
 
 
@@ -50,21 +53,30 @@ data class BatchVerificationError (
     @get:JsonProperty("updatedAt")
     val updatedAt: kotlin.String,
 
+    @param:JsonProperty("lastClear")
+    @get:JsonProperty("lastClear")
+    val lastClear: LastClearResult? = null,
+
     @param:JsonProperty("remainingCredits")
     @get:JsonProperty("remainingCredits")
     val remainingCredits: java.math.BigDecimal? = null,
 
+    /* Seconds to wait before sending the request again; the same as the Retry-After header. */
+    @param:JsonProperty("retryAfterSeconds")
+    @get:JsonProperty("retryAfterSeconds")
+    val retryAfterSeconds: kotlin.Int? = null,
+
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("code", "message", "updatedAt", if (remainingCredits != null) "remainingCredits" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("code", "message", "updatedAt", if (lastClear != null) "lastClear" else null, if (remainingCredits != null) "remainingCredits" else null, if (retryAfterSeconds != null) "retryAfterSeconds" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("code", "message", "updatedAt", "remainingCredits")
+    override val reaconKnownFields: Set<String> get() = setOf("code", "message", "updatedAt", "lastClear", "remainingCredits", "retryAfterSeconds")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("code", "message", "updatedAt")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (remainingCredits == null) "remainingCredits" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (lastClear == null) "lastClear" else null, if (remainingCredits == null) "remainingCredits" else null, if (retryAfterSeconds == null) "retryAfterSeconds" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties
