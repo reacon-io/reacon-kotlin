@@ -40,6 +40,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param checkedAt When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.
  * @param disposableChecked Whether disposable was really tested. When it is false or missing, disposable says nothing.
  * @param lastClear 
+ * @param mailboxFull Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.
  * @param mxHost 
  * @param resolvedIp 
  * @param score 
@@ -94,6 +95,11 @@ data class VerificationResult (
     @get:JsonProperty("lastClear")
     val lastClear: LastClearResult? = null,
 
+    /* Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it. */
+    @param:JsonProperty("mailboxFull")
+    @get:JsonProperty("mailboxFull")
+    val mailboxFull: kotlin.Boolean? = null,
+
     @param:JsonProperty("mxHost")
     @get:JsonProperty("mxHost")
     val mxHost: kotlin.String? = null,
@@ -107,16 +113,16 @@ data class VerificationResult (
     val score: java.math.BigDecimal? = null,
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override var reaconFieldPresence: Set<String> = setOfNotNull("acceptsAll", "catchAll", "disposable", "status", if (answer != null) "answer" else null, if (cached != null) "cached" else null, if (cachePolicy != null) "cachePolicy" else null, if (checkedAt != null) "checkedAt" else null, if (disposableChecked != null) "disposableChecked" else null, if (lastClear != null) "lastClear" else null, if (mxHost != null) "mxHost" else null, if (resolvedIp != null) "resolvedIp" else null, if (score != null) "score" else null),
+    override var reaconFieldPresence: Set<String> = setOfNotNull("acceptsAll", "catchAll", "disposable", "status", if (answer != null) "answer" else null, if (cached != null) "cached" else null, if (cachePolicy != null) "cachePolicy" else null, if (checkedAt != null) "checkedAt" else null, if (disposableChecked != null) "disposableChecked" else null, if (lastClear != null) "lastClear" else null, if (mailboxFull != null) "mailboxFull" else null, if (mxHost != null) "mxHost" else null, if (resolvedIp != null) "resolvedIp" else null, if (score != null) "score" else null),
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     val additionalProperties: MutableMap<String, Any?> = mutableMapOf(),
 ) : io.reacon.sdk.kotlin.infrastructure.FieldPresence {
 
     @get:com.fasterxml.jackson.annotation.JsonIgnore
-    override val reaconKnownFields: Set<String> get() = setOf("acceptsAll", "catchAll", "disposable", "status", "answer", "cached", "cachePolicy", "checkedAt", "disposableChecked", "lastClear", "mxHost", "resolvedIp", "score")
+    override val reaconKnownFields: Set<String> get() = setOf("acceptsAll", "catchAll", "disposable", "status", "answer", "cached", "cachePolicy", "checkedAt", "disposableChecked", "lastClear", "mailboxFull", "mxHost", "resolvedIp", "score")
     @get:com.fasterxml.jackson.annotation.JsonIgnore
     override val reaconRequiredFields: Set<String> get() = setOf("acceptsAll", "catchAll", "disposable", "status")
-    override fun reaconNullFields(): Set<String> = setOfNotNull(if (acceptsAll == null) "acceptsAll" else null, if (answer == null) "answer" else null, if (cached == null) "cached" else null, if (cachePolicy == null) "cachePolicy" else null, if (checkedAt == null) "checkedAt" else null, if (disposableChecked == null) "disposableChecked" else null, if (lastClear == null) "lastClear" else null, if (mxHost == null) "mxHost" else null, if (resolvedIp == null) "resolvedIp" else null, if (score == null) "score" else null)
+    override fun reaconNullFields(): Set<String> = setOfNotNull(if (acceptsAll == null) "acceptsAll" else null, if (answer == null) "answer" else null, if (cached == null) "cached" else null, if (cachePolicy == null) "cachePolicy" else null, if (checkedAt == null) "checkedAt" else null, if (disposableChecked == null) "disposableChecked" else null, if (lastClear == null) "lastClear" else null, if (mailboxFull == null) "mailboxFull" else null, if (mxHost == null) "mxHost" else null, if (resolvedIp == null) "resolvedIp" else null, if (score == null) "score" else null)
 
     @com.fasterxml.jackson.annotation.JsonAnyGetter
     fun additionalProperties(): Map<String, Any?> = additionalProperties
